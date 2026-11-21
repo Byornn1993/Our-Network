@@ -257,5 +257,5 @@ Alle apps staan in `C:\Users\Gebruiker\OneDrive\Documenten\Persoonlijke apps\`. 
 | **Our Network** | `Our Network` | byornn1993.github.io/Our-Network/ | Gast-app in het Be Strong-project, voorvoegsel `net_`. |
 
 - **Eén account:** Bjorn logt met hetzelfde account in op Be Strong, B lists en Our Network.
-- **Het contract** voor het gedeelde project staat in `SUPABASE_SHARED.md`. Elke app heeft een eigen kopie. Bjorn besliste: de kopieën in Be Strong en Boodschappenlijst **niet** aanpassen vanuit dit project.
+- **Het contract** voor het gedeelde project staat in `SUPABASE_SHARED.md`. Elke app heeft een eigen kopie; sinds 21 november 2026 zijn de drie kopieën (Be Strong, B lists, Our Network) gelijk. Pas je hem aan, doe dat (met Bjorns akkoord) in alle drie.
 - **De huisstijl** is in alle vier gelijk (zie CLAUDE.md). Het originele huisstijlbestand stond op `D:\Apps claude\Bjorn huisstijl prompt.txt`, maar die schijf is nu niet beschikbaar. De regels zelf zitten in `src/index.css` en in CLAUDE.md.

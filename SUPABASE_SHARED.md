@@ -1,6 +1,6 @@
 # Gedeeld Supabase-project: afspraken
 
-Dit document geldt voor alle apps die het Supabase-project **Be Strong** gebruiken. Er staat een kopie in elk app-project. Pas je iets aan, doe dat dan in beide kopieën.
+Dit document geldt voor alle apps die het Supabase-project **Be Strong** gebruiken. Er staat een kopie in elk app-project (Be Strong, Boodschappenlijst en Our Network). Pas je iets aan, doe dat dan in alle kopieën.
 
 | App | Rol in dit project |
 |---|---|
@@ -54,8 +54,6 @@ Our Network volgt dezelfde regels met prefix `net_`. Eén verschil: de gegevens 
 | Auth | `storageKey: 'ournetwork-auth'`, lokale opslag `ournetwork-`, uitloggen met `scope: 'local'` |
 
 De test `tests/rls/shared-project.test.ts` bootst Be Strong en Boodschappenlijst na en controleert dat de installatie van Our Network daar niets aan verandert.
-
-> Deze kopie hoort bij Our Network. De kopieën in Be Strong en Boodschappenlijst zijn (nog) niet bijgewerkt met deze sectie.
 
 ## 2. Van Be Strong: niet aanraken
 
