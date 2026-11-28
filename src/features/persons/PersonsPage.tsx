@@ -132,7 +132,7 @@ export default function PersonsPage() {
           <EmptyState icon={<Search />} title="Geen resultaten" text="Pas je zoekopdracht of filters aan." />
         )
       ) : view === 'list' ? (
-        <ul className="card mt-4 divide-y divide-border overflow-hidden">
+        <ul className="card mt-4 divide-y divide-border overflow-hidden min-[1100px]:columns-2 min-[1100px]:gap-0 min-[1600px]:columns-3 [&>li]:break-inside-avoid">
           {list.map((p) => {
             const c = s.categoryById.get(p.category_id);
             const rel = relationText(s, p);
@@ -152,7 +152,7 @@ export default function PersonsPage() {
           })}
         </ul>
       ) : (
-        <ul className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+        <ul className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 min-[1400px]:grid-cols-5 min-[1700px]:grid-cols-6">
           {list.map((p) => {
             const c = s.categoryById.get(p.category_id);
             return (

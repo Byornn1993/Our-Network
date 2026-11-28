@@ -38,6 +38,13 @@ De app draait op de iPhone als app op het beginscherm, en op de laptop in de bro
 - Menubalk onderaan op de iPhone bij het openen opgelost (commit `74908aa`); Bjorn bevestigde "werkt".
 - Audit van november 2026 afgerond (zie [docs/AUDIT.md](docs/AUDIT.md)). `npm audit` voor productie geeft 0 lekken.
 
+### Design-standaard (28/11 avond, lokaal gecommit, push na Bjorns "ja")
+Unio volgt nu `../DESIGN-STANDAARD.md` (Aurum als norm). Alleen Tailwind-klassen en CSS, geen nieuwe functies, geen data.
+- Volle zijbalk (240 px) vanaf **900 px** (was 1024); 768–899 px blijft de rail van 88 px; gsm staand de balk onderaan.
+- Inhoud tot **1800 px** (was `max-w-5xl` = 1024). Instellingen in 2 kolommen vanaf 1100 px; Personen-lijst in 2 kolommen vanaf 1100 en 3 vanaf 1600 (tegels 5–6 per rij); Dashboard-cijfers 5 per rij vanaf 1200; Our Story, moment- en formulierpagina's links uitgelijnd en iets breder (4xl/3xl); persoonspagina tot 6xl. Op gsm ongewijzigd (pixelvergelijking 390×844: gelijk, alleen de netwerkkaart verschuift zoals altijd een beetje).
+- **Gsm liggend:** de rail is een icoonstrook van 64 px zonder namen (was 88 px met namen, en onderaan viel er iets buiten beeld), ook op een Pro Max ≥ 900 px. CSS in `src/index.css` onderaan (`aside.app-side`, `.side-label`, `.brand-text`).
+- Getest: `tsc`, 57 unit tests, eslint, screenshots met de lokale nabootsing (`vite build --mode devlocal`) op 1920/1440/1280/1024/390/844, licht en donker.
+
 ### Half af / door Bjorn zelf te doen
 - **Profielfoto's:** Bjorn zet de profielfoto's zelf opnieuw in de app ("fotos voeg ik wel terug zelf toe").
 - **Stephanie:** heeft nog geen toegang. Ze moet uitgenodigd worden (stappen in [STAPPENPLAN.md](STAPPENPLAN.md), deel D). Dit is nog niet getest met haar echte account.

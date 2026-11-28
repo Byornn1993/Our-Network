@@ -106,7 +106,7 @@ export default function DashboardPage() {
         </div>
       </header>
 
-      <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+      <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 min-[1200px]:grid-cols-5">
         <StatCard label="Totaal personen" value={st.total} icon={<Users size={14} />} to="/personen" featured />
         {st.byCategory.map((c) => {
           const cat = s.categoryById.get(c.id)!;

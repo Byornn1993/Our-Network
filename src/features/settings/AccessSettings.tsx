@@ -14,7 +14,7 @@ function ArtifactAccess() {
   const { backend } = useAuth();
   const p = backend?.permissions;
   return (
-    <div className="mx-auto max-w-2xl px-4 pb-10 md:px-0">
+    <div className="mx-auto max-w-2xl px-4 pb-10 md:px-0 min-[900px]:mx-0 min-[900px]:max-w-3xl">
       <PageHeader back="/instellingen" title="Toegang" subtitle="Wie jullie netwerk ziet" />
       <div className="card mt-2 space-y-3 p-4 text-sm">
         <p className="flex items-center gap-2 font-semibold">
@@ -87,7 +87,7 @@ function MemberAccess() {
   const open = invites.filter((i) => !memberEmails.has(i));
 
   return (
-    <div className="mx-auto max-w-2xl px-4 pb-10 md:px-0">
+    <div className="mx-auto max-w-2xl px-4 pb-10 md:px-0 min-[900px]:mx-0 min-[900px]:max-w-3xl">
       <PageHeader back="/instellingen" title="Toegang" subtitle="Enkel leden zien jullie netwerk" />
       {error ? <ErrorState error={error} onRetry={() => void load()} /> : null}
       {!members && !error ? (

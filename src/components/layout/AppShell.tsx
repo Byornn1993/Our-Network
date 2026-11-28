@@ -64,13 +64,13 @@ function SideLink({ to, label, icon: Icon }: { to: string; label: string; icon: 
     <NavLink
       to={to}
       className={({ isActive }) =>
-        `group flex min-h-[44px] items-center gap-3 rounded-xl px-3 text-sm font-medium transition duration-150 md:flex-col md:justify-center md:gap-1 md:px-1 md:py-2 md:text-[11px] lg:flex-row lg:justify-start lg:gap-3 lg:px-3 lg:text-sm ${
+        `group flex min-h-[44px] items-center gap-3 rounded-xl px-3 text-sm font-medium transition duration-150 md:flex-col md:justify-center md:gap-1 md:px-1 md:py-2 md:text-[11px] min-[900px]:flex-row min-[900px]:justify-start min-[900px]:gap-3 min-[900px]:px-3 min-[900px]:text-sm ${
           isActive ? 'bg-primary-soft text-text shadow-[inset_3px_0_0_var(--accent)]' : 'text-muted hover:bg-champ/[.07] hover:text-text'
         }`
       }
     >
       <Icon size={20} className="group-aria-[current=page]:text-accent" />
-      <span>{label}</span>
+      <span className="side-label">{label}</span>
     </NavLink>
   );
 }
@@ -93,10 +93,10 @@ export function AppShell({ children }: { children?: ReactNode }) {
   return (
     <div className="min-h-[var(--app-h)] md:flex" style={{ paddingLeft: 'var(--safe-left)', paddingRight: 'var(--safe-right)' }}>
       {/* Zijbalk: rail op tablet, volledige zijbalk op desktop */}
-      <aside className="sticky top-0 z-20 hidden h-dvh shrink-0 flex-col border-r border-line-2 bg-side px-2 py-4 md:flex md:w-[88px] lg:w-[244px] lg:px-4">
-        <div className="mb-6 flex items-center gap-3 px-1 md:justify-center lg:justify-start">
+      <aside className="app-side sticky top-0 z-20 hidden h-dvh shrink-0 flex-col border-r border-line-2 bg-side px-2 py-4 md:flex md:w-[88px] min-[900px]:w-[240px] min-[900px]:px-[14px]">
+        <div className="mb-6 flex items-center gap-3 px-1 md:justify-center min-[900px]:justify-start">
           <Logo size={38} />
-          <div className="hidden lg:block">
+          <div className="brand-text hidden min-[900px]:block">
             <p className="font-bold leading-tight">Unio</p>
             <p className="text-[11px] text-muted">Onze mensen. Ons verhaal.</p>
           </div>
@@ -108,15 +108,15 @@ export function AppShell({ children }: { children?: ReactNode }) {
           <button
             type="button"
             onClick={() => setAddOpen(true)}
-            className="mt-2 flex min-h-[44px] items-center gap-3 rounded-xl bg-accent px-3 text-sm font-semibold text-accent-ink transition duration-150 hover:bg-[color-mix(in_srgb,var(--accent)_88%,white)] md:flex-col md:justify-center md:gap-1 md:px-1 md:py-2 md:text-[11px] lg:flex-row lg:justify-start lg:gap-3 lg:px-3 lg:text-sm"
+            className="mt-2 flex min-h-[44px] items-center gap-3 rounded-xl bg-accent px-3 text-sm font-semibold text-accent-ink transition duration-150 hover:bg-[color-mix(in_srgb,var(--accent)_88%,white)] md:flex-col md:justify-center md:gap-1 md:px-1 md:py-2 md:text-[11px] min-[900px]:flex-row min-[900px]:justify-start min-[900px]:gap-3 min-[900px]:px-3 min-[900px]:text-sm"
           >
             <Plus size={20} />
-            Toevoegen
+            <span className="side-label">Toevoegen</span>
           </button>
         </nav>
         <div className="mt-auto flex flex-col gap-2">
           <SyncIndicator />
-          <ThemeButton className="px-3 md:justify-center md:px-1 lg:justify-start lg:px-3" labelClassName="md:hidden lg:inline" />
+          <ThemeButton className="px-3 md:justify-center md:px-1 min-[900px]:justify-start min-[900px]:px-3" labelClassName="md:hidden min-[900px]:inline" />
           <SideLink to="/instellingen" label="Instellingen" icon={Settings} />
         </div>
       </aside>
@@ -134,7 +134,7 @@ export function AppShell({ children }: { children?: ReactNode }) {
           </div>
         )}
         <main
-          className={`mx-auto w-full ${fullBleed ? 'max-w-none' : 'max-w-5xl md:px-8 md:pb-10'}`}
+          className={`mx-auto w-full ${fullBleed ? 'max-w-none' : 'max-w-[1800px] md:px-8 md:pb-10'}`}
           style={{ paddingBottom: fullBleed ? undefined : 'calc(var(--nav-h) + var(--safe-bottom) + 16px)' }}
         >
           <ErrorBoundary key={location.pathname}>

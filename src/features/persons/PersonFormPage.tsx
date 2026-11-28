@@ -136,7 +136,7 @@ export default function PersonFormPage() {
     });
 
   return (
-    <form onSubmit={submit} className="mx-auto max-w-2xl px-4 pb-8 md:px-0" noValidate>
+    <form onSubmit={submit} className="mx-auto max-w-2xl px-4 pb-8 md:px-0 min-[900px]:mx-0 min-[900px]:max-w-3xl" noValidate>
       <PageHeader back onBack={cancel} title={existing ? 'Bewerken' : 'Nieuwe persoon'} subtitle={existing ? fullName(existing) : 'Alleen naam en categorie zijn nodig'} />
 
       <div className="my-4">

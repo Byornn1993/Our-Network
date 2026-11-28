@@ -90,7 +90,7 @@ export default function EventPage() {
   };
 
   return (
-    <div className="mx-auto max-w-3xl px-4 pb-10 md:px-0">
+    <div className="mx-auto max-w-3xl px-4 pb-10 md:px-0 min-[900px]:mx-0 min-[900px]:max-w-4xl">
       <div className="flex items-center justify-between pt-3">
         <IconButton label="Terug" className="-ml-3" onClick={() => (window.history.length > 1 ? navigate(-1) : navigate('/story'))}>
           <ChevronLeft size={24} />

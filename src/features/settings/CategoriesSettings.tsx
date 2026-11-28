@@ -137,7 +137,7 @@ export default function CategoriesSettings() {
   };
 
   return (
-    <div className="mx-auto max-w-2xl px-4 pb-10 md:px-0">
+    <div className="mx-auto max-w-2xl px-4 pb-10 md:px-0 min-[900px]:mx-0 min-[900px]:max-w-3xl">
       <PageHeader
         back="/instellingen"
         title="Categorieën"

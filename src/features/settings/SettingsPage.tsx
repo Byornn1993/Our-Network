@@ -100,9 +100,9 @@ export default function SettingsPage() {
   };
 
   return (
-    <div className="mx-auto max-w-2xl px-4 pb-10 md:px-0">
+    <div className="mx-auto max-w-2xl px-4 pb-10 md:px-0 min-[900px]:max-w-none">
       <PageHeader title="Instellingen" />
-      <div className="mt-2 space-y-6">
+      <div className="mt-2 space-y-6 min-[1100px]:columns-2 min-[1100px]:gap-x-6 [&>*]:break-inside-avoid">
         <Group title="Profielen">
           {s.profiles.map((p) => (
             <Row key={p.id} to="/instellingen/profielen" icon={<Avatar path={p.avatar_path} name={p.name} size={28} ring={false} />} label={`${p.name} beheren`} hint="Naam en profielfoto" />

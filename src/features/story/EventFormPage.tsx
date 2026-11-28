@@ -152,7 +152,7 @@ export default function EventFormPage() {
     );
 
   return (
-    <form onSubmit={submit} className="mx-auto max-w-2xl px-4 pb-8 md:px-0" noValidate>
+    <form onSubmit={submit} className="mx-auto max-w-2xl px-4 pb-8 md:px-0 min-[900px]:mx-0 min-[900px]:max-w-3xl" noValidate>
       <PageHeader back onBack={cancel} title={existing ? 'Moment bewerken' : 'Nieuw moment'} subtitle="Voor Our Story — ook herinneringen van jaren geleden" />
       <div className="mt-2 space-y-6">
         <FormSection title="Wat gebeurde er?">

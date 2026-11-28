@@ -41,7 +41,7 @@ export default function YearReviewPage() {
   ].filter((x) => x.n > 0);
 
   return (
-    <div className="mx-auto max-w-3xl px-4 pb-10 md:px-0">
+    <div className="mx-auto max-w-3xl px-4 pb-10 md:px-0 min-[900px]:mx-0 min-[900px]:max-w-4xl">
       <PageHeader back="/story" title="Jaaroverzicht" subtitle="Ons jaar in beeld" />
       <select className="field mt-1 w-40" value={year} onChange={(e) => navigate(`/story/jaar/${e.target.value}`, { replace: true })} aria-label="Kies een jaar">
         {options.map((y) => (

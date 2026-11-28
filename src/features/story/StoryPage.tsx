@@ -38,7 +38,7 @@ export default function StoryPage() {
   const filtered = JSON.stringify({ ...f, who: 'all' }) !== JSON.stringify({ ...EMPTY_FILTER, who: 'all' }) || f.who !== 'all';
 
   return (
-    <div className="mx-auto max-w-3xl px-4 pb-8 pt-4 md:px-0">
+    <div className="mx-auto max-w-3xl px-4 pb-8 pt-4 md:px-0 min-[900px]:mx-0 min-[900px]:max-w-4xl">
       <SubNav />
       <header className="mt-3 flex items-start gap-3 md:mt-6">
         <div className="min-w-0 flex-1">

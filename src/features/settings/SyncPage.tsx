@@ -73,7 +73,7 @@ export default function SyncPage() {
   };
 
   return (
-    <div className="mx-auto max-w-2xl px-4 pb-10 md:px-0">
+    <div className="mx-auto max-w-2xl px-4 pb-10 md:px-0 min-[900px]:mx-0 min-[900px]:max-w-3xl">
       <PageHeader title="Synchronisatie" back="/instellingen" />
       <div className="mt-2 space-y-4">
         <Card className="flex items-center justify-between gap-3 p-4">

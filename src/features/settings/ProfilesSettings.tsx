@@ -69,7 +69,7 @@ function ProfileCard({ p }: { p: Profile }) {
 export default function ProfilesSettings() {
   const s = useStore();
   return (
-    <div className="mx-auto max-w-2xl px-4 pb-10 md:px-0">
+    <div className="mx-auto max-w-2xl px-4 pb-10 md:px-0 min-[900px]:mx-0 min-[900px]:max-w-3xl">
       <PageHeader back="/instellingen" title="Profielen" subtitle="Het middelpunt van jullie netwerk" />
       <div className="mt-2 grid gap-4 sm:grid-cols-2">
         {s.profiles.map((p) => (

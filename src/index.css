@@ -239,3 +239,34 @@ a:not([class]) {
 .artifact-mode .safe-top-spacer {
   display: none;
 }
+
+/* ── Design-standaard Magnum Opus (28/11, zie ../DESIGN-STANDAARD.md) ──────────────────────────
+   Gsm liggend (laag scherm): de zijbalk wordt een smalle icoonstrook van 64 px, ook op een
+   brede Pro Max (≥ 900 px). Namen blijven beschikbaar voor schermlezers. */
+@media (orientation: landscape) and (max-height: 500px) {
+  aside.app-side {
+    width: 64px !important;
+    padding: max(8px, var(--safe-top)) 6px max(8px, var(--safe-bottom)) !important;
+    justify-content: flex-start;
+    overflow-y: auto;
+    scrollbar-width: none;
+  }
+  aside.app-side nav,
+  aside.app-side .mt-auto { gap: 2px !important; }
+  aside.app-side > div:first-child { display: none; }
+  aside.app-side .brand-text { display: none !important; }
+  aside.app-side a,
+  aside.app-side button {
+    flex-direction: row !important;
+    justify-content: center !important;
+    gap: 0 !important;
+    padding: 0 !important;
+    min-height: 40px !important;
+  }
+  aside.app-side .side-label,
+  aside.app-side a > span:not([class*='animate']),
+  aside.app-side button > span {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+  }
+  aside.app-side nav > button { margin-top: 4px; }
+}

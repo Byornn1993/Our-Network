@@ -107,7 +107,7 @@ export default function PersonPage() {
   };
 
   return (
-    <div className="mx-auto max-w-3xl px-4 pb-8 md:px-0">
+    <div className="mx-auto max-w-3xl px-4 pb-8 md:px-0 min-[900px]:max-w-6xl">
       <div className="flex items-center justify-between pt-3">
         <IconButton label="Terug" className="-ml-3" onClick={() => (window.history.length > 1 ? navigate(-1) : navigate('/personen'))}>
           <ChevronLeft size={24} />
