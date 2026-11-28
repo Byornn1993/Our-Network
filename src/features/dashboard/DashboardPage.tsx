@@ -1,3 +1,4 @@
+import { ThemeIconButton } from '@/components/layout/ThemeButton';
 import { Link } from 'react-router-dom';
 import { tint } from '@/lib/color';
 import { BookHeart, Cake, CalendarPlus, ChevronRight, Sparkles, UserPlus, Users } from 'lucide-react';
@@ -104,6 +105,7 @@ export default function DashboardPage() {
             </span>
           )}
         </div>
+        <ThemeIconButton />
       </header>
 
       <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 min-[1200px]:grid-cols-5">

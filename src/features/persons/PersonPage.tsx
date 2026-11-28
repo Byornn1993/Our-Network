@@ -1,3 +1,4 @@
+import { ThemeIconButton } from '@/components/layout/ThemeButton';
 import { useMemo, useState } from 'react';
 import { toast } from '@/components/ui/Toast';
 import { Link, useNavigate, useParams } from 'react-router-dom';
@@ -119,6 +120,7 @@ export default function PersonPage() {
           <IconButton label="Meer acties" onClick={() => setMenu(true)}>
             <MoreHorizontal size={22} />
           </IconButton>
+          <ThemeIconButton className="ml-1" />
         </div>
       </div>
 

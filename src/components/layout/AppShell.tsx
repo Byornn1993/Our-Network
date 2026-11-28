@@ -8,7 +8,6 @@ import { SyncIndicator } from './SyncIndicator';
 import { useSyncStatus } from '@/lib/sync/status';
 import { RelationshipSheet } from '@/features/persons/RelationshipSheet';
 import { isReadOnly } from '@/lib/backend';
-import { ThemeButton } from './ThemeButton';
 import { Toaster } from '@/components/ui/Toast';
 
 const MOBILE_NAV = [
@@ -116,7 +115,6 @@ export function AppShell({ children }: { children?: ReactNode }) {
         </nav>
         <div className="mt-auto flex flex-col gap-2">
           <SyncIndicator />
-          <ThemeButton className="px-3 md:justify-center md:px-1 min-[900px]:justify-start min-[900px]:px-3" labelClassName="md:hidden min-[900px]:inline" />
           <SideLink to="/instellingen" label="Instellingen" icon={Settings} />
         </div>
       </aside>

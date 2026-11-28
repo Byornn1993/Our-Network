@@ -45,6 +45,7 @@ Unio volgt nu `../DESIGN-STANDAARD.md` (Aurum als norm). Alleen Tailwind-klassen
 - **Gsm liggend:** de rail is een icoonstrook van 64 px zonder namen (was 88 px met namen, en onderaan viel er iets buiten beeld), ook op een Pro Max ≥ 900 px. CSS in `src/index.css` onderaan (`aside.app-side`, `.side-label`, `.brand-text`).
 - Getest: `tsc`, 57 unit tests, eslint, screenshots met de lokale nabootsing (`vite build --mode devlocal`) op 1920/1440/1280/1024/390/844, licht en donker.
 
+- **Themaknop rechtsboven (28/11, Bjorns keuze):** in de paginakop helemaal rechts een vierkant knopje (radius 12 px): zon in donker, maan in licht; één tik = licht ↔ donker (stand "automatisch" kan niet meer via de knop, een oude "auto"-keuze blijft werken tot je tikt). De oude themaknop is weg uit de zijbalk en uit Instellingen › Weergave. `ThemeIconButton` in `src/components/layout/ThemeButton.tsx`: in `PageHeader` en in de eigen koppen van Netwerk, Our Story, Dashboard, persoon en moment.
 ### Half af / door Bjorn zelf te doen
 - **Profielfoto's:** Bjorn zet de profielfoto's zelf opnieuw in de app ("fotos voeg ik wel terug zelf toe").
 - **Stephanie:** heeft nog geen toegang. Ze moet uitgenodigd worden (stappen in [STAPPENPLAN.md](STAPPENPLAN.md), deel D). Dit is nog niet getest met haar echte account.

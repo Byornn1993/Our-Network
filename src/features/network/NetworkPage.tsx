@@ -1,3 +1,4 @@
+import { ThemeIconButton } from '@/components/layout/ThemeButton';
 import { useMemo, useState } from 'react';
 import { tint } from '@/lib/color';
 import { Link, useNavigate } from 'react-router-dom';
@@ -107,6 +108,7 @@ export default function NetworkPage() {
           <Link to="/personen/nieuw" aria-label="Nieuwe persoon" className="tap flex h-11 w-11 items-center justify-center rounded-full border border-border bg-card text-text hover:border-accent/50">
             <UserPlus size={20} />
           </Link>
+          <ThemeIconButton />
         </header>
 
         <div className="relative mt-3">

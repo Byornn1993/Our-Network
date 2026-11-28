@@ -1,3 +1,4 @@
+import { ThemeIconButton } from '@/components/layout/ThemeButton';
 import { useRef, useState } from 'react';
 import { toast } from '@/components/ui/Toast';
 import { Link, useNavigate, useParams } from 'react-router-dom';
@@ -102,6 +103,7 @@ export default function EventPage() {
           <IconButton label="Verwijderen" onClick={() => void remove()} className="hover:text-danger">
             <Trash2 size={19} />
           </IconButton>
+          <ThemeIconButton className="ml-1" />
         </div>
       </div>
 

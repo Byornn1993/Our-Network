@@ -26,7 +26,6 @@ import { useStore } from '@/lib/db/store';
 import { usePref } from '@/lib/prefs';
 import { resetPositions } from '@/lib/actions';
 import { useAuth } from '@/features/auth/AuthProvider';
-import { ThemeButton } from '@/components/layout/ThemeButton';
 import { isArtifactMode, isLocalMode } from '@/lib/backend';
 
 function Group({ title, children }: { title: string; children: ReactNode }) {
@@ -158,10 +157,6 @@ export default function SettingsPage() {
             label="Foto-opslag"
             hint={`${s.event_photos.length} foto's in een privé-opslag (${isArtifactMode ? 'opslag van de artifact' : 'Supabase Storage'}), enkel voor jullie twee`}
           />
-        </Group>
-
-        <Group title="Weergave">
-          <ThemeButton className="w-full px-4 text-[15px] text-text" />
         </Group>
 
         <Group title="Gegevens">

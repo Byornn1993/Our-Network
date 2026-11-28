@@ -1,3 +1,4 @@
+import { ThemeIconButton } from '@/components/layout/ThemeButton';
 import type { ReactNode } from 'react';
 import { ChevronLeft } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
@@ -17,6 +18,7 @@ export function PageHeader({ title, back, onBack, actions, subtitle }: { title: 
         {subtitle && <p className="text-sm text-muted">{subtitle}</p>}
       </div>
       {actions && <div className="flex items-center gap-1">{actions}</div>}
+      <ThemeIconButton className="ml-1" />
     </header>
   );
 }

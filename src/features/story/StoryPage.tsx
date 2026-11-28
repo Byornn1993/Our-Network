@@ -1,3 +1,4 @@
+import { ThemeIconButton } from '@/components/layout/ThemeButton';
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { BookHeart, CalendarPlus, Search, SlidersHorizontal, X } from 'lucide-react';
@@ -48,6 +49,7 @@ export default function StoryPage() {
         <Link to="/story/nieuw" className="flex min-h-[44px] items-center gap-2 rounded-full bg-accent px-4 text-sm font-semibold text-accent-ink">
           <CalendarPlus size={17} /> <span className="hidden sm:inline">Moment</span>
         </Link>
+        <ThemeIconButton />
       </header>
 
       <div className="no-scrollbar -mx-4 mt-4 flex gap-2 overflow-x-auto px-4 md:mx-0 md:px-0" role="group" aria-label="Wie">
