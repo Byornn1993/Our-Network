@@ -1,5 +1,7 @@
 # Overdracht Our Network (naar Claude Cowork)
 
+> **Naam vanaf 28/11/2026: Unio** (deel van het ecosysteem Magnum Opus). Zichtbaar in titel, beginscherm en merk; map, webadres, database en back-up-sleutels heten nog Our Network.
+
 Laatst bijgewerkt: 21 november 2026 · laatste commit vóór deze overdracht: `74908aa`
 
 **Projectmap (vaste werkmap):** `C:\Users\Gebruiker\OneDrive\Documenten\Persoonlijke apps\Our Network`

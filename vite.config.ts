@@ -37,8 +37,8 @@ export default defineConfig(({ mode }) => {
         injectRegister: false,
         includeAssets: ['favicon.svg', 'apple-touch-icon.png'],
         manifest: {
-          name: 'Our Network',
-          short_name: 'Our Network',
+          name: 'Unio',
+          short_name: 'Unio',
           description: 'Onze mensen. Onze momenten. Ons verhaal.',
           lang: 'nl-BE',
           theme_color: '#101418',

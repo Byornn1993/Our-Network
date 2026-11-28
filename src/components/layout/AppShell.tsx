@@ -97,7 +97,7 @@ export function AppShell({ children }: { children?: ReactNode }) {
         <div className="mb-6 flex items-center gap-3 px-1 md:justify-center lg:justify-start">
           <Logo size={38} />
           <div className="hidden lg:block">
-            <p className="font-bold leading-tight">Our Network</p>
+            <p className="font-bold leading-tight">Unio</p>
             <p className="text-[11px] text-muted">Onze mensen. Ons verhaal.</p>
           </div>
         </div>

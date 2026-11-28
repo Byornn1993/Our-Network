@@ -13,7 +13,7 @@ export function AuthScreen({ children }: { children: ReactNode }) {
       <div className="relative w-full max-w-sm">
         <div className="mb-8 flex flex-col items-center text-center">
           <Logo size={72} />
-          <h1 className="mt-5 text-3xl font-bold tracking-tight">Our Network</h1>
+          <h1 className="mt-5 text-3xl font-bold tracking-tight">Unio</h1>
           <p className="mt-2 text-muted">
             Onze mensen. Onze momenten.
             <br />
