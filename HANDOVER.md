@@ -1,6 +1,7 @@
 # Overdracht Our Network (naar Claude Cowork)
 
 > **Naam vanaf 28/11/2026: Unio** (deel van het ecosysteem Magnum Opus). Zichtbaar in titel, beginscherm en merk; map, webadres, database en back-up-sleutels heten nog Our Network.
+> 28/11: alle zichtbare teksten zeggen nu Unio (laden, offline, update-melding, inloggen, instellingen, foto's). Alleen een code-commentaar en de back-up-foutmelding (`backup.ts`) noemen nog Our Network. Pushen: `Push Unio.cmd`.
 
 Laatst bijgewerkt: 21 november 2026 · laatste commit vóór deze overdracht: `74908aa`
 
