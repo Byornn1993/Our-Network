@@ -53,7 +53,7 @@ export default function LoginPage() {
     return (
       <AuthScreen>
         <div className="card space-y-2 p-4 text-sm text-muted">
-          <p className="font-semibold text-text">Open Our Network via Claude</p>
+          <p className="font-semibold text-text">Open Unio via Claude</p>
           <p>
             {backend
               ? 'Claude kon niet bepalen wie deze pagina bekijkt. Log in op claude.ai (of open de Claude-app) en open de artifact opnieuw.'

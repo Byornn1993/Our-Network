@@ -125,7 +125,7 @@ export function AppShell({ children }: { children?: ReactNode }) {
         <div className="safe-top-spacer md:hidden" style={{ paddingTop: 'var(--safe-top)' }} />
         {isReadOnly() && (
           <div className="border-b border-warn/20 bg-warn/10 px-4 py-2 text-center text-xs text-warn" role="status">
-            Alleen lezen: je kunt Our Network bekijken, maar niet aanpassen. Vraag Editor-toegang aan de eigenaar.
+            Alleen lezen: je kunt Unio bekijken, maar niet aanpassen. Vraag Editor-toegang aan de eigenaar.
           </div>
         )}
         {(!sync.online || sync.phase === 'error') && (

@@ -59,7 +59,7 @@ function FirstSyncGate() {
   if (!sync.online)
     return (
       <AuthScreen>
-        <div className="card p-4 text-sm text-muted">Je bent offline. De eerste keer op dit toestel heeft Our Network een verbinding nodig om jullie netwerk op te halen.</div>
+        <div className="card p-4 text-sm text-muted">Je bent offline. De eerste keer op dit toestel heeft Unio een verbinding nodig om jullie netwerk op te halen.</div>
       </AuthScreen>
     );
   if (sync.phase === 'error')
@@ -112,7 +112,7 @@ function CheckingAccess() {
 /** Beschermde routes: zonder sessie en lidmaatschap geen lokale database en geen data. */
 function Protected() {
   const { user, loading, ready, membership } = useAuth();
-  if (loading) return <Spinner label="Our Network laden…" />;
+  if (loading) return <Spinner label="Unio laden…" />;
   if (!user) return <Navigate to="/login" replace />;
   if (membership === 'denied') return <NoAccess />;
   if (!ready) return <CheckingAccess />;

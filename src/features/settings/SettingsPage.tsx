@@ -182,7 +182,7 @@ export default function SettingsPage() {
           <Row
             icon={<User size={19} />}
             label={user?.name || user?.email || 'Jij'}
-            hint={`Our Network v${__APP_VERSION__}${isLocalMode ? ' · lokale testmodus' : isArtifactMode ? ' · claude.ai-artifact' : ''}`}
+            hint={`Unio v${__APP_VERSION__}${isLocalMode ? ' · lokale testmodus' : isArtifactMode ? ' · claude.ai-artifact' : ''}`}
           />
           {/* In de artifact log je uit via Claude zelf. */}
           {!isArtifactMode && <Row onClick={() => void logout()} icon={<LogOut size={19} />} label="Uitloggen" danger />}

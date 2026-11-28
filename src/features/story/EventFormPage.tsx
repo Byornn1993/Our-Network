@@ -206,7 +206,7 @@ export default function EventFormPage() {
 
         <FormSection title="Foto's">
           {!canUpload() ? (
-            <p className="text-sm text-muted">Foto's toevoegen kan enkel met bewerkrechten (Editor) op Our Network.</p>
+            <p className="text-sm text-muted">Foto's toevoegen kan enkel met bewerkrechten (Editor) op Unio.</p>
           ) : existing ? (
             <p className="text-sm text-muted">Foto's toevoegen, beschrijven of verwijderen doe je op de pagina van de gebeurtenis.</p>
           ) : (

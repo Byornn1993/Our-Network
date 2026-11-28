@@ -19,7 +19,7 @@ export function UpdatePrompt() {
   if (!needRefresh && !offlineReady) return null;
   return (
     <div className="fixed inset-x-3 top-3 z-[60] mx-auto flex max-w-md items-center gap-3 rounded-2xl border border-border bg-surface p-3 shadow-xl" style={{ marginTop: 'var(--safe-top)' }} role="status">
-      <p className="flex-1 text-sm">{needRefresh ? 'Er is een nieuwe versie van Our Network.' : 'Our Network werkt nu ook offline.'}</p>
+      <p className="flex-1 text-sm">{needRefresh ? 'Er is een nieuwe versie van Unio.' : 'Unio werkt nu ook offline.'}</p>
       {needRefresh ? (
         <Button size="sm" variant="primary" onClick={() => updateServiceWorker(true)}>
           Herladen
