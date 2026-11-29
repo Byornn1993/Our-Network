@@ -26,6 +26,8 @@ De app draait op de iPhone als app op het beginscherm, en op de laptop in de bro
 
 ## 2. Huidige status
 
+**29/11: glazen menubalk** (zoals Aurum v66/v67, Ordo lists-v29, Athanor), alleen CSS onderaan `src/index.css`. Gsm rechtop: zwevende balk (12 px van de randen, radius 30, `backdrop-filter`), `--nav-h` 74 px onder 768 px (64 balk + 10 ruimte), ook in standalone-modus; actief = goud icoon + gloed + puntje. Tablet en gsm liggend: zwevende icoonstrook links. Laptop (≥ 900 px): zwevend glaspaneel met tekst (236 px, 16 px van de randen). Instellingen direct onder de menu-items (tablet + laptop). Getest in headless Chromium (vite dev + nep-Supabase, zonder data) op 390×844, 844×390, 820×1180, 1440×900, licht en donker. Nog niet op de iPhone. **Niet gepusht** (pas na Bjorns ja).
+
 ### Werkt (live en door Bjorn getest)
 - Netwerkkaart met ringen, partners naast elkaar, verslepen ("Verplaatsen"), zoeken, filteren per categorie, zoomen en knijpen.
 - Personen: toevoegen, bewerken, archiveren en verwijderen met "Ongedaan maken". Ook relaties, partners, een eerste-ontmoeting-moment en de geschiedenis van categoriewijzigingen.
