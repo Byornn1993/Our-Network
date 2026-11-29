@@ -1,4 +1,4 @@
-import { Suspense, useState, type ReactNode } from 'react';
+import { Suspense, useLayoutEffect, useState, type MouseEvent, type ReactNode } from 'react';
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { BookHeart, CalendarPlus, LayoutDashboard, Link2, Network, Plus, Settings, Tag, UserPlus, Users } from 'lucide-react';
 import { Logo } from '@/components/Logo';
@@ -21,6 +21,49 @@ const SIDE_NAV = [
   { to: '/story', label: 'Our Story', icon: BookHeart },
   { to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
 ] as const;
+
+// 29/11: pagina's schuiven opzij bij het wisselen via het menu, zoals Aurum, Ordo en Athanor. Richting volgt de volgorde van
+// het menu (naar rechts/lager = nieuwe pagina komt van rechts). Alleen <main> schuift, het menu blijft staan (CSS in index.css).
+// View Transitions-API (Safari 18+, Chrome); zonder die API of met 'beperk beweging' wisselt de pagina zoals vroeger.
+// React Router 7 rendert een navigatie als transitie: de animatie wacht tot de nieuwe pagina echt op het scherm staat
+// (slideDone, aangeroepen vanuit AppShell), en de pagina wordt eerst geladen zodat er geen laadicoon binnenschuift.
+const SLIDE_ORDER = ['/netwerk', '/personen', '/story', '/dashboard', '/instellingen'];
+const PRELOAD: Record<string, () => Promise<unknown>> = {
+  '/netwerk': () => import('@/features/network/NetworkPage'),
+  '/personen': () => import('@/features/persons/PersonsPage'),
+  '/story': () => import('@/features/story/StoryPage'),
+  '/dashboard': () => import('@/features/dashboard/DashboardPage'),
+  '/instellingen': () => import('@/features/settings/SettingsPage'),
+};
+type ViewTransitionDoc = Document & { startViewTransition?: (cb: () => Promise<void>) => { finished: Promise<void> } };
+let slideDone: (() => void) | null = null;
+
+function useSlideNav() {
+  const navigate = useNavigate();
+  const { pathname } = useLocation();
+  return (to: string) => (e: MouseEvent<HTMLAnchorElement>) => {
+    const doc = document as ViewTransitionDoc;
+    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || pathname === to) return;
+    if (!doc.startViewTransition || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    e.preventDefault();
+    const from = SLIDE_ORDER.findIndex((p) => pathname === p || pathname.startsWith(p + '/'));
+    const dir = SLIDE_ORDER.indexOf(to) < from ? 'prev' : 'next';
+    void (PRELOAD[to]?.() ?? Promise.resolve())
+      .catch(() => undefined)
+      .then(() => {
+        document.documentElement.dataset.slide = dir;
+        const t = doc.startViewTransition!(
+          () =>
+            new Promise<void>((resolve) => {
+              const timer = setTimeout(() => resolve(), 800); // vangnet: nooit langer wachten
+              slideDone = () => (clearTimeout(timer), resolve());
+              navigate(to);
+            }),
+        );
+        void t.finished.finally(() => delete document.documentElement.dataset.slide);
+      });
+  };
+}
 
 /** Compact menu achter "+ Toevoegen". */
 export function AddMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
@@ -59,9 +102,11 @@ export function AddMenu({ open, onClose }: { open: boolean; onClose: () => void 
 }
 
 function SideLink({ to, label, icon: Icon }: { to: string; label: string; icon: typeof Users }) {
+  const slide = useSlideNav();
   return (
     <NavLink
       to={to}
+      onClick={slide(to)}
       className={({ isActive }) =>
         `group flex min-h-[44px] items-center gap-3 rounded-xl px-3 text-sm font-medium transition duration-150 md:flex-col md:justify-center md:gap-1 md:px-1 md:py-2 md:text-[11px] min-[900px]:flex-row min-[900px]:justify-start min-[900px]:gap-3 min-[900px]:px-3 min-[900px]:text-sm ${
           isActive ? 'bg-primary-soft text-text shadow-[inset_3px_0_0_var(--accent)]' : 'text-muted hover:bg-champ/[.07] hover:text-text'
@@ -75,8 +120,9 @@ function SideLink({ to, label, icon: Icon }: { to: string; label: string; icon: 
 }
 
 function BottomLink({ to, label, icon: Icon }: { to: string; label: string; icon: typeof Users }) {
+  const slide = useSlideNav();
   return (
-    <NavLink to={to} className={({ isActive }) => `group flex min-h-[48px] flex-1 flex-col items-center justify-center gap-0.5 text-[11px] font-medium ${isActive ? 'text-text' : 'text-muted'}`}>
+    <NavLink to={to} onClick={slide(to)} className={({ isActive }) => `group flex min-h-[48px] flex-1 flex-col items-center justify-center gap-0.5 text-[11px] font-medium ${isActive ? 'text-text' : 'text-muted'}`}>
       <Icon size={22} className="group-aria-[current=page]:text-accent" />
       {label}
     </NavLink>
@@ -88,6 +134,11 @@ export function AppShell({ children }: { children?: ReactNode }) {
   const sync = useSyncStatus();
   const [addOpen, setAddOpen] = useState(false);
   const fullBleed = location.pathname === '/netwerk';
+  // Schuivende pagina's: de nieuwe pagina staat op het scherm, de animatie mag starten
+  useLayoutEffect(() => {
+    slideDone?.();
+    slideDone = null;
+  }, [location.pathname]);
 
   return (
     <div className="min-h-[var(--app-h)] md:flex" style={{ paddingLeft: 'var(--safe-left)', paddingRight: 'var(--safe-right)' }}>

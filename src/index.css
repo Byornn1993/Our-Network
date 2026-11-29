@@ -375,3 +375,35 @@ nav.bottom-nav > button > span:first-child { width: 34px; height: 34px; backgrou
   aside.app-side a[aria-current='page']::after { right: 14px; width: 5px; height: 5px; margin-top: -2.5px; box-shadow: 0 0 8px var(--accent); }
   aside.app-side nav > button { min-height: 46px; padding: 0 14px; border-radius: 18px; }
 }
+
+/* ── Schuivende pagina's (29/11, zie useSlideNav in AppShell.tsx), zoals Aurum, Ordo en Athanor ── */
+main { view-transition-name: page; }
+nav.bottom-nav { view-transition-name: nav; }
+aside.app-side { view-transition-name: side; }
+::view-transition-old(root),
+::view-transition-new(root) { animation: none; }
+::view-transition-group(page) { animation: none; overflow: hidden; }
+::view-transition-old(page),
+::view-transition-new(page) {
+  height: 100%;
+  object-fit: none;
+  object-position: top;
+  animation-duration: 0.34s;
+  animation-timing-function: cubic-bezier(0.22, 0.8, 0.24, 1);
+  animation-fill-mode: both;
+}
+::view-transition-old(page) { animation-name: pg-out-l; }
+::view-transition-new(page) { animation-name: pg-in-r; }
+html[data-slide='prev']::view-transition-old(page) { animation-name: pg-out-r; }
+html[data-slide='prev']::view-transition-new(page) { animation-name: pg-in-l; }
+@keyframes pg-in-r { from { transform: translateX(100%); } }
+@keyframes pg-in-l { from { transform: translateX(-100%); } }
+@keyframes pg-out-l { to { transform: translateX(-100%); } }
+@keyframes pg-out-r { to { transform: translateX(100%); } }
+/* Menu springt meteen om (geen overvloei: die maakt het glas even doorzichtig) */
+::view-transition-group(nav),
+::view-transition-group(side),
+::view-transition-new(nav),
+::view-transition-new(side) { animation: none; }
+::view-transition-old(nav),
+::view-transition-old(side) { display: none; }
