@@ -26,6 +26,8 @@ De app draait op de iPhone als app op het beginscherm, en op de laptop in de bro
 
 ## 2. Huidige status
 
+**30/11: themaknop-animatie zonder scale():** geen scale()-animaties meer in het thema-icoon (Bjorns screenshot: titel en knop bovenaan wazig op de iPhone; waarschijnlijk tekende Safari de kop op de laagste schaal van de animatie). Stralen krimpen nu via `stroke-dasharray` (8 losse stralen met `pathLength="1"`, getekend van binnen naar buiten), sterretjes groeien via `stroke-width` en draaien; maan blijft wiegen (alleen rotatie). Nog te bevestigen op de iPhone.
+
 **30/11: geanimeerde themaknop rechtsboven** (zelfde als Ordo lists-v51): nieuw `src/components/ThemeGlyph.tsx`, gebruikt in `ThemeIconButton` (`layout/ThemeButton.tsx`); CSS `.th-anim` onderaan `src/index.css`; stil bij "minder beweging". Typecheck, build en 57 unit-tests groen.
 
 **29/11: schuivende pagina's** bij het wisselen via het menu (onder- en zijbalk), zoals Aurum/Ordo/Athanor. `useSlideNav()` in `src/components/layout/AppShell.tsx`: laadt de lazy pagina eerst (`PRELOAD`), dan `document.startViewTransition(() => promise)`; React Router 7 rendert navigaties als transitie, dus de promise wordt pas opgelost in een `useLayoutEffect` op `location.pathname` in AppShell (`slideDone`, vangnet 800 ms). Richting volgens `SLIDE_ORDER`. Alleen `main` schuift; menu en zijbalk springen meteen om. Geen animatie zonder API (iOS < 18) of met 'beperk beweging'. Typecheck + eslint groen; getest met video-opname (`vite --mode devlocal`) op 390×844 en 1440×900. **Niet gepusht** (pas na Bjorns ja).

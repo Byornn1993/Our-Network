@@ -410,12 +410,13 @@ html[data-slide='prev']::view-transition-new(page) { animation-name: pg-in-l; }
 
 /* Geanimeerde themaknop (zelfde als Ordo lists-v51, Bjorn 30/11): zon = stralen om beurten korter, maan = wiegen + 5 sterretjes die opploppen */
 .th-anim{overflow:visible}
-.th-anim .th-ry{transform-origin:12px 12px;animation:thRay 2.4s ease-in-out infinite}
+/* 30/11 (Bjorn: kop wazig op iPhone): geen scale()-animaties meer; Safari tekende de kop dan op lage resolutie. Stralen krimpen via stroke-dasharray, sterretjes groeien via stroke-width. */
+.th-anim .th-ry{stroke-dasharray:1 1;animation:thRay 2.4s ease-in-out infinite}
 .th-anim .th-r2{animation-delay:.6s}.th-anim .th-r3{animation-delay:1.2s}.th-anim .th-r4{animation-delay:1.8s}
-@keyframes thRay{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.82);opacity:.45}}
+@keyframes thRay{0%,100%{stroke-dasharray:1 1;opacity:1}50%{stroke-dasharray:.45 1;opacity:.45}}
 .th-anim .th-mn{transform-origin:12px 12px;animation:thRock 3s ease-in-out infinite}
 @keyframes thRock{0%,100%{transform:rotate(-18deg) translateY(.6px)}50%{transform:rotate(14deg) translateY(-1.2px)}}
-.th-anim .th-st{fill:currentColor;stroke:none;transform-box:fill-box;transform-origin:center;animation:thTwinkle 2s ease-in-out infinite}
+.th-anim .th-st{fill:currentColor;stroke:currentColor;stroke-width:0;stroke-linejoin:round;transform-box:fill-box;transform-origin:center;animation:thTwinkle 2s ease-in-out infinite}
 .th-anim .th-s2{animation-delay:.4s}.th-anim .th-s3{animation-delay:.8s}.th-anim .th-s4{animation-delay:1.2s}.th-anim .th-s5{animation-delay:1.6s}
-@keyframes thTwinkle{0%,100%{opacity:0;transform:scale(0) rotate(0)}45%{opacity:1;transform:scale(1.35) rotate(45deg)}60%{opacity:1;transform:scale(1) rotate(60deg)}}
+@keyframes thTwinkle{0%,100%{opacity:0;stroke-width:0;transform:rotate(0)}45%{opacity:1;stroke-width:1.1;transform:rotate(45deg)}60%{opacity:1;stroke-width:.3;transform:rotate(60deg)}}
 @media (prefers-reduced-motion:reduce){.th-anim .th-ry,.th-anim .th-mn,.th-anim .th-st{animation:none}.th-anim .th-st{opacity:1}}
