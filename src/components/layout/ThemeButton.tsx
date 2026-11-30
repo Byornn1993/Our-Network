@@ -1,4 +1,5 @@
-import { Moon, Sun } from 'lucide-react';
+import { Sun } from 'lucide-react';
+import { ThemeGlyph } from '@/components/ThemeGlyph';
 import { usePref, type Prefs } from '@/lib/prefs';
 import { toast } from '@/components/ui/Toast';
 
@@ -34,7 +35,7 @@ export function ThemeIconButton({ className = '' }: { className?: string }) {
       title={label}
       className={`theme-icon tap flex h-11 w-11 shrink-0 items-center justify-center rounded-[12px] border border-border bg-card text-text transition duration-150 hover:border-accent/50 hover:text-accent ${className}`}
     >
-      {light ? <Moon size={20} /> : <Sun size={20} />}
+      <ThemeGlyph light={light} />
     </button>
   );
 }

@@ -407,3 +407,15 @@ html[data-slide='prev']::view-transition-new(page) { animation-name: pg-in-l; }
 ::view-transition-new(side) { animation: none; }
 ::view-transition-old(nav),
 ::view-transition-old(side) { display: none; }
+
+/* Geanimeerde themaknop (zelfde als Ordo lists-v51, Bjorn 30/11): zon = stralen om beurten korter, maan = wiegen + 5 sterretjes die opploppen */
+.th-anim{overflow:visible}
+.th-anim .th-ry{transform-origin:12px 12px;animation:thRay 2.4s ease-in-out infinite}
+.th-anim .th-r2{animation-delay:.6s}.th-anim .th-r3{animation-delay:1.2s}.th-anim .th-r4{animation-delay:1.8s}
+@keyframes thRay{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.82);opacity:.45}}
+.th-anim .th-mn{transform-origin:12px 12px;animation:thRock 3s ease-in-out infinite}
+@keyframes thRock{0%,100%{transform:rotate(-18deg) translateY(.6px)}50%{transform:rotate(14deg) translateY(-1.2px)}}
+.th-anim .th-st{fill:currentColor;stroke:none;transform-box:fill-box;transform-origin:center;animation:thTwinkle 2s ease-in-out infinite}
+.th-anim .th-s2{animation-delay:.4s}.th-anim .th-s3{animation-delay:.8s}.th-anim .th-s4{animation-delay:1.2s}.th-anim .th-s5{animation-delay:1.6s}
+@keyframes thTwinkle{0%,100%{opacity:0;transform:scale(0) rotate(0)}45%{opacity:1;transform:scale(1.35) rotate(45deg)}60%{opacity:1;transform:scale(1) rotate(60deg)}}
+@media (prefers-reduced-motion:reduce){.th-anim .th-ry,.th-anim .th-mn,.th-anim .th-st{animation:none}.th-anim .th-st{opacity:1}}
