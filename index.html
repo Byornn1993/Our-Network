@@ -17,10 +17,10 @@
       /* Opstartscherm (30/11, zelfde stijl als Ordo): logovlak, naam, zin, laadlijntje. Verdwijnt zodra de app getekend is (min. ± 2,3 s). */
       #splash { position: fixed; inset: 0; z-index: 9999; background: #101418; pointer-events: none; transition: opacity .4s ease; will-change: opacity; }
       #splash.out { opacity: 0; }
-      .sp-logo { position: absolute; left: 50%; top: 50%; width: 92px; height: 92px; margin: -46px 0 0 -46px; border-radius: 24px; display: grid; place-items: center;
+      .sp-logo { position: absolute; left: 50%; top: var(--sp-cy, 50%); width: 92px; height: 92px; margin: -46px 0 0 -46px; border-radius: 24px; display: grid; place-items: center;
         background: linear-gradient(180deg, #2c3e50, #101418); box-shadow: 0 0 0 1px rgba(220,201,166,.2), 0 20px 50px rgba(0,0,0,.5), 0 0 60px rgba(176,141,87,.18); }
       .sp-logo svg { width: 62px; height: 62px; overflow: visible; }
-      .sp-txt { position: absolute; left: 0; right: 0; top: calc(50% + 64px); display: flex; flex-direction: column; align-items: center; gap: 6px;
+      .sp-txt { position: absolute; left: 0; right: 0; top: calc(var(--sp-cy, 50%) + 64px); display: flex; flex-direction: column; align-items: center; gap: 6px;
         font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', system-ui, sans-serif; }
       .sp-word { font-size: 34px; font-weight: 700; letter-spacing: -.035em; color: #fbf6ee; opacity: 0; animation: spUp .7s 1.45s cubic-bezier(.32,.72,0,1) both; }
       .sp-tag { font-size: 13px; font-weight: 500; color: #cbb994; letter-spacing: .02em; opacity: 0; animation: spUp .7s 1.67s cubic-bezier(.32,.72,0,1) both; }
@@ -78,6 +78,9 @@
       </svg></div>
       <div class="sp-txt"><div class="sp-word">Unio</div><div class="sp-tag">Samen verbonden.</div><div class="sp-bar"><i></i></div></div>
     </div>
+    <script>/* Opstartscherm op het midden van het fysieke scherm (1/12): bij het openen is de app op de iPhone heel even minder hoog
+       (zonder de zone onder de klok); met top: 50% sprong het logo daardoor ± 30 pt omlaag. screen.height verandert niet. */
+    (function(){try{var s=document.getElementById('splash');if(s&&(navigator.standalone||matchMedia('(display-mode: standalone)').matches)&&matchMedia('(pointer: coarse)').matches&&screen.height>screen.width)s.style.setProperty('--sp-cy',(screen.height/2)+'px')}catch(e){}})();</script>
     <div id="root"></div>
     <script>
       // Opstartscherm weg zodra de app iets getekend heeft, maar pas na de animatie (± 2400 ms); nooit langer dan 4,5 s.
