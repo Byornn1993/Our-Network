@@ -5,7 +5,7 @@
 
 Laatst bijgewerkt: 21 november 2026 · laatste commit vóór deze overdracht: `74908aa`
 
-**Projectmap (vaste werkmap):** `C:\Users\Gebruiker\OneDrive\Documenten\Persoonlijke apps\Our Network`
+**Projectmap (vaste werkmap):** `C:\Users\Gebruiker\OneDrive\Documenten\Magnus Opus\Our Network`
 
 Lees dit document en [CLAUDE.md](CLAUDE.md) eerst. Daarna: [README.md](README.md), [SUPABASE_SHARED.md](SUPABASE_SHARED.md) en [docs/AUDIT.md](docs/AUDIT.md).
 
@@ -275,7 +275,7 @@ Supabase › Authentication › URL Configuration: de Site URL blijft van **Be S
 
 ## 11. Samenhang met de andere apps
 
-Alle apps staan in `C:\Users\Gebruiker\OneDrive\Documenten\Persoonlijke apps\`. Ze hebben elk een publieke repo bij GitHub-gebruiker `Byornn1993`, draaien op GitHub Pages en delen dezelfde huisstijl.
+Alle apps staan in `C:\Users\Gebruiker\OneDrive\Documenten\Magnus Opus\`. Ze hebben elk een publieke repo bij GitHub-gebruiker `Byornn1993`, draaien op GitHub Pages en delen dezelfde huisstijl.
 
 | App | Map | Live | Data |
 |---|---|---|---|

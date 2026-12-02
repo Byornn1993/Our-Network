@@ -3,7 +3,7 @@
 Lees bij de start van elke sessie eerst [HANDOVER.md](HANDOVER.md): status, structuur, data en beslissingen.
 
 ## Waar werken
-- Werk **altijd** in deze projectmap: `C:\Users\Gebruiker\OneDrive\Documenten\Persoonlijke apps\Our Network`.
+- Werk **altijd** in deze projectmap: `C:\Users\Gebruiker\OneDrive\Documenten\Magnus Opus\Our Network`.
 - Alles wat bij dit project hoort, staat in deze map: code, documentatie, scripts, testdata en exports.
   - Tijdelijke hulpbestanden mogen in de scratchpad; wat blijft, komt hier.
 - **Persoonlijke gegevens komen nooit in git.** Zet ze in `exports/` of `reference/`, of in de hoofdmap als png, jpg of pdf. Die staan in `.gitignore`. De repo is publiek.
