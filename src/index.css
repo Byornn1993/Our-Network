@@ -420,3 +420,12 @@ html[data-slide='prev']::view-transition-new(page) { animation-name: pg-in-l; }
 .th-anim .th-s2{animation-delay:.4s}.th-anim .th-s3{animation-delay:.8s}.th-anim .th-s4{animation-delay:1.2s}.th-anim .th-s5{animation-delay:1.6s}
 @keyframes thTwinkle{0%,100%{opacity:0;stroke-width:0;transform:rotate(0)}45%{opacity:1;stroke-width:1.1;transform:rotate(45deg)}60%{opacity:1;stroke-width:.3;transform:rotate(60deg)}}
 @media (prefers-reduced-motion:reduce){.th-anim .th-ry,.th-anim .th-mn,.th-anim .th-st{animation:none}.th-anim .th-st{opacity:1}}
+
+/* Unio: iPhone-functies niet meer laten opspringen (zoals Ordo lists-v77, Bjorns vraag 2/12):
+   geen dubbeltik-zoom, en op aanraakschermen geen blauwe tekstselectie, vergrootglas of iOS-menu bij vasthouden of slepen.
+   Invoervelden (en alles met .select-text) blijven selecteerbaar om te kopiëren/plakken. */
+html { touch-action: manipulation; }
+@media (pointer: coarse) {
+  body, body * { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+  input, textarea, select, [contenteditable], [contenteditable] *, .select-text, .select-text * { -webkit-user-select: text; user-select: text; -webkit-touch-callout: default; }
+}
