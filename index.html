@@ -39,6 +39,15 @@
       @keyframes uDraw { to { stroke-dashoffset: 0; } }
       @keyframes uL { from { transform: translateX(-30px); } to { transform: none; } }
       @keyframes uR { from { transform: translateX(30px); } to { transform: none; } }
+      /* Seizoen (2/12, zoals Ordo lists-v74): landschap achter het opstartscherm. Script na #splash zet .s-<seizoen> (lente 20/3, zomer 21/6, herfst 23/9, winter 21/12) en .day bij licht thema. Gsm rechtop = staand beeld, liggend (laptop) = breed beeld. Testen: ?seizoen=winter */
+      #splash.s-lente{background:#101418 url("%BASE_URL%splash/lente/bg-nacht.jpg") center/cover no-repeat}#splash.s-lente.day{background-color:#5A93C6;background-image:url("%BASE_URL%splash/lente/bg-dag.jpg")}@media (orientation:landscape){#splash.s-lente{background-image:url("%BASE_URL%splash/lente/bg-laptop-nacht.jpg")}#splash.s-lente.day{background-image:url("%BASE_URL%splash/lente/bg-laptop-dag.jpg")}}
+      #splash.s-zomer{background:#101418 url("%BASE_URL%splash/zomer/bg-nacht.jpg") center/cover no-repeat}#splash.s-zomer.day{background-color:#5893C3;background-image:url("%BASE_URL%splash/zomer/bg-dag.jpg")}@media (orientation:landscape){#splash.s-zomer{background-image:url("%BASE_URL%splash/zomer/bg-laptop-nacht.jpg")}#splash.s-zomer.day{background-image:url("%BASE_URL%splash/zomer/bg-laptop-dag.jpg")}}
+      #splash.s-herfst{background:#101418 url("%BASE_URL%splash/herfst/bg-nacht.jpg") center/cover no-repeat}#splash.s-herfst.day{background-color:#4C7AA3;background-image:url("%BASE_URL%splash/herfst/bg-dag.jpg")}@media (orientation:landscape){#splash.s-herfst{background-image:url("%BASE_URL%splash/herfst/bg-laptop-nacht.jpg")}#splash.s-herfst.day{background-image:url("%BASE_URL%splash/herfst/bg-laptop-dag.jpg")}}
+      #splash.s-winter{background:#101418 url("%BASE_URL%splash/winter/bg-nacht.jpg") center/cover no-repeat}#splash.s-winter.day{background-color:#5B80A6;background-image:url("%BASE_URL%splash/winter/bg-dag.jpg")}@media (orientation:landscape){#splash.s-winter{background-image:url("%BASE_URL%splash/winter/bg-laptop-nacht.jpg")}#splash.s-winter.day{background-image:url("%BASE_URL%splash/winter/bg-laptop-dag.jpg")}}
+      #splash[class*="s-"] .sp-word{color:#FBF6EE;text-shadow:0 1px 2px rgba(16,20,24,.25),0 2px 18px rgba(16,20,24,.35)}
+      #splash[class*="s-"] .sp-tag{color:#DCC9A6;text-shadow:0 1px 2px rgba(16,20,24,.3),0 2px 14px rgba(16,20,24,.35)}
+      #splash[class*="s-"].day .sp-tag{color:#FBF6EE}
+      #splash[class*="s-"] .sp-bar{background:rgba(251,246,238,.25)}
       @media (prefers-reduced-motion: reduce) { #splash *, #splash { animation: none !important; opacity: 1 !important; stroke-dashoffset: 0 !important; transition: none !important; } }
     </style>
     <style>
@@ -78,15 +87,16 @@
       </svg></div>
       <div class="sp-txt"><div class="sp-word">Unio</div><div class="sp-tag">Samen verbonden.</div><div class="sp-bar"><i></i></div></div>
     </div>
+    <script>/* Seizoen + thema voor het opstartscherm (2/12), vóór het eerste beeld */(function(){try{var s=document.getElementById('splash');if(!s)return;var q=(location.search.match(/[?&]seizoen=(lente|zomer|herfst|winter)/)||[])[1],d=new Date(),md=(d.getMonth()+1)*100+d.getDate();s.classList.add('s-'+(q||(md>=1221||md<320?'winter':md<621?'lente':md<923?'zomer':'herfst')));var t=null;try{t=localStorage.getItem('ournetwork-theme')}catch(e){}t=t||'dark';if(t==='light'||(t==='auto'&&matchMedia('(prefers-color-scheme: light)').matches))s.classList.add('day')}catch(e){}})();</script>
     <script>/* Opstartscherm op het midden van het fysieke scherm (1/12): bij het openen is de app op de iPhone heel even minder hoog
        (zonder de zone onder de klok); met top: 50% sprong het logo daardoor ± 30 pt omlaag. screen.height verandert niet. */
     (function(){try{var s=document.getElementById('splash');if(s&&(navigator.standalone||matchMedia('(display-mode: standalone)').matches)&&matchMedia('(pointer: coarse)').matches&&screen.height>screen.width)s.style.setProperty('--sp-cy',(screen.height/2)+'px')}catch(e){}})();</script>
     <div id="root"></div>
     <script>
-      // Opstartscherm weg zodra de app iets getekend heeft, maar pas na de animatie (± 2400 ms); nooit langer dan 4,5 s.
+      // Opstartscherm weg zodra de app iets getekend heeft, maar pas na de animatie (3,69 s, 2/12 zoals Ordo); nooit langer dan 4,5 s.
       (function () {
         var sp = document.getElementById('splash'); if (!sp) return;
-        var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches, min = reduce ? 0 : 2400, done = false;
+        var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches, min = reduce ? 0 : 3690, done = false;
         function hide() {
           if (done) return; done = true;
           setTimeout(function () { requestAnimationFrame(function () { requestAnimationFrame(function () {
