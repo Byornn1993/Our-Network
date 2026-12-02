@@ -17,7 +17,7 @@ Lees bij de start van elke sessie eerst [HANDOVER.md](HANDOVER.md): status, stru
 - **Stappen op websites die Bjorn zelf moet doen** (Supabase, GitHub): één stap per bericht, met de exacte knopnamen, en wachten op zijn bevestiging.
 
 ## Harde regels
-- **Pushen pas na Bjorns uitdrukkelijke "ja".** Na het pushen:
+- **Pushen (versoepeld 2/12, Bjorns keuze):** Claude pusht zelf zodra een wijziging die Bjorn vroeg getest is (typecheck, lint, tests, build). Na het pushen:
   - controleer dat GitHub Actions slaagt (CI en "Deploy naar GitHub Pages");
   - controleer dat de live app werkt.
 - **Kleine commits met een Nederlandse boodschap.**
