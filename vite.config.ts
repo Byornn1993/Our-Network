@@ -61,7 +61,7 @@ export default defineConfig(({ mode }) => {
           runtimeCaching: [
             // Opstartbeelden per seizoen (2/12): bij eerste gebruik bewaren, zodat ze ook offline verschijnen.
             { urlPattern: ({ url }) => url.pathname.includes('/splash/') && url.pathname.endsWith('.jpg'), handler: 'CacheFirst',
-              options: { cacheName: 'splash-seizoen', expiration: { maxEntries: 20 } } },
+              options: { cacheName: 'splash-seizoen-2', expiration: { maxEntries: 20 } } },
           ],
           cleanupOutdatedCaches: true,
         },
