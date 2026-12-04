@@ -14,7 +14,7 @@ export function PageHeader({ title, back, onBack, actions, subtitle }: { title: 
         </IconButton>
       )}
       <div className="min-w-0 flex-1">
-        <h1 className="truncate text-[27px] font-bold tracking-[-0.025em]">{title}</h1>
+        <h1 className="h1 truncate">{title}</h1>
         {subtitle && <p className="text-sm text-muted">{subtitle}</p>}
       </div>
       {actions && <div className="flex items-center gap-1">{actions}</div>}

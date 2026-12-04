@@ -1,6 +1,6 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import '@fontsource-variable/inter';
+import '@fontsource-variable/inter/opsz.css'; // premium-bundel: Inter met optische maat
 import './index.css';
 import './lib/closeKeyboard'; // iPhone: toetsenbord sluit na elke actie (zoals Ordo)
 import App from './App';

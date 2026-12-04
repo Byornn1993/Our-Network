@@ -123,7 +123,7 @@ export default function DashboardPage() {
 
       <div className="mt-4 grid gap-4 lg:grid-cols-2">
         <section className="card p-4">
-          <h2 className="text-[15px] font-semibold">Verdeling netwerk</h2>
+          <h2 className="h2">Verdeling netwerk</h2>
           <div className="mt-3 flex flex-col items-center gap-4 sm:flex-row">
             <Donut parts={st.byCategory} total={st.total} />
             <ul className="w-full space-y-2">
@@ -141,7 +141,7 @@ export default function DashboardPage() {
 
         <section className="card p-4">
           <div className="flex items-center justify-between">
-            <h2 className="text-[15px] font-semibold">Recente momenten</h2>
+            <h2 className="h2">Recente momenten</h2>
             <Link to="/story" className="flex items-center text-sm text-accent hover:underline">
               Our Story <ChevronRight size={15} />
             </Link>
@@ -161,7 +161,7 @@ export default function DashboardPage() {
         </section>
 
         <section className="card p-4">
-          <h2 className="text-[15px] font-semibold">Laatst toegevoegd</h2>
+          <h2 className="h2">Laatst toegevoegd</h2>
           <ul className="mt-2 divide-y divide-border">
             {latest.length === 0 && <li className="py-2 text-sm text-muted">Nog niemand toegevoegd.</li>}
             {latest.map((p) => {
