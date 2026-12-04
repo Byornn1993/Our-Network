@@ -26,6 +26,8 @@ De app draait op de iPhone als app op het beginscherm, en op de laptop in de bro
 
 ## 2. Huidige status
 
+**4/12 – premium-bundel** (zie `../PREMIUM-BUNDEL.md`, zelfde code als Athanor): typografie (Inter optische maat, `.h1`/`.h2`, gouden `.label`/`.section-title`, `--accent-text`, cijfers met vaste breedte), bevestiging (gouden vinkje bij Opslaan van een persoon/moment via `src/components/ui/flair.ts`; mijlpaal-pilletje bij een nieuwe persoon of nieuw moment; bij 'beperk beweging' een gewone melding) en skeletons (`PageSkeleton`/`ListSkeleton` in `States.tsx`). Getest: typecheck, lint (0 fouten), 57 tests, build. Niet op de iPhone getest.
+
 **3/12 – opstartscherm hapert niet meer op de laptop (Bjorns melding, alle 4 de apps):** (1) `index.html`: zolang het opstartscherm alles bedekt, wordt `#root` niet getekend (`body:has(> #splash:not(.out)) > :not(#splash) { visibility: hidden; }`); (2) `src/main.tsx`: React wordt pas gestart als de animatie klaar is (`splashWait()`, ±1,95 s; het opstartscherm blijft toch tot 3,69 s). Getest: typecheck, lint, tests en build groen; opstartscherm en daarna de app verschijnen. Niet op de iPhone/laptop getest.
 
 - **3/12 (later):** herfst **terug naar het originele design** (Bjorns keuze 3/12: minder blaadjes vond hij mooier): beelden overdag = origineel, nacht = origineel maar even licht als de andere seizoenen (zelfde lichtere nachtlaag, toegepast op de originele beelden). Winter A en lichtere nacht in alle seizoenen blijven. Bewaarplek nu `splash-seizoen-3` (oude worden opgeruimd), zodat toestellen die de herfst al ophaalden het origineel terugkrijgen. Typecheck en lint geslaagd.
