@@ -474,3 +474,8 @@ html { touch-action: manipulation; }
 .milestone{transform:translate(-50%,-50%);padding:10px 20px;border-radius:999px;border:1px solid color-mix(in srgb,var(--accent) 55%,transparent);background:color-mix(in srgb,var(--surface) 82%,transparent);color:var(--accent-text);font-weight:650;font-size:15px;letter-spacing:.02em;white-space:nowrap;box-shadow:0 6px 18px rgba(176,141,87,.35);animation:msIn 2.2s cubic-bezier(.32,.72,0,1) forwards}
 @keyframes msIn{0%{opacity:0;transform:translate(-50%,-40%)}14%{opacity:1;transform:translate(-50%,-50%)}80%{opacity:1;transform:translate(-50%,-50%)}100%{opacity:0;transform:translate(-50%,-56%)}}
 
+/* Premium-bundel 4 · skeletons (4/12, zoals Aurum v71 en Athanor): doorschijnende vlakken met een zachte glans; licht thema = navy glans */
+.sk{display:block;border-radius:8px;background:linear-gradient(90deg,rgba(220,201,166,.06) 0%,rgba(220,201,166,.15) 40%,rgba(220,201,166,.06) 80%);background-size:300% 100%;animation:skShine 1.4s ease-in-out infinite}
+:root[data-theme='light'] .sk{background-image:linear-gradient(90deg,rgba(44,62,80,.06) 0%,rgba(44,62,80,.13) 40%,rgba(44,62,80,.06) 80%)}
+@keyframes skShine{from{background-position:100% 0}to{background-position:-100% 0}}
+

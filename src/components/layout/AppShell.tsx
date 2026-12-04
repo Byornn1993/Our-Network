@@ -2,7 +2,7 @@ import { Suspense, useLayoutEffect, useState, type MouseEvent, type ReactNode } 
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { BookHeart, CalendarPlus, LayoutDashboard, Link2, Network, Plus, Settings, Tag, UserPlus, Users } from 'lucide-react';
 import { Logo } from '@/components/Logo';
-import { ErrorBoundary, Spinner } from '@/components/ui/States';
+import { ErrorBoundary, PageSkeleton } from '@/components/ui/States';
 import { Sheet } from '@/components/ui/Sheet';
 import { SyncIndicator } from './SyncIndicator';
 import { useSyncStatus } from '@/lib/sync/status';
@@ -188,7 +188,7 @@ export function AppShell({ children }: { children?: ReactNode }) {
           style={{ paddingBottom: fullBleed ? undefined : 'calc(var(--nav-h) + var(--safe-bottom) + 16px)' }}
         >
           <ErrorBoundary key={location.pathname}>
-            <Suspense fallback={<Spinner />}>{children ?? <Outlet />}</Suspense>
+            <Suspense fallback={<PageSkeleton />}>{children ?? <Outlet />}</Suspense>
           </ErrorBoundary>
         </main>
       </div>

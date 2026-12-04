@@ -5,7 +5,7 @@ import { ShieldAlert } from 'lucide-react';
 import { AuthProvider, useAuth } from '@/features/auth/AuthProvider';
 import { AuthScreen } from '@/features/auth/AuthScreen';
 import { AppShell } from '@/components/layout/AppShell';
-import { Spinner } from '@/components/ui/States';
+import { Spinner, PageSkeleton } from '@/components/ui/States';
 import { Button } from '@/components/ui/Button';
 import { UpdatePrompt } from '@/components/layout/UpdatePrompt';
 import { DataProvider, useStore } from '@/lib/db/store';
@@ -134,7 +134,7 @@ export default function App() {
   return (
     <Router>
       <AuthProvider>
-        <Suspense fallback={<Spinner />}>
+        <Suspense fallback={<PageSkeleton />}>
           <Routes>
             <Route path="/login" element={<LoginPage />} />
             <Route path="/nieuw-wachtwoord" element={<NewPasswordPage />} />
