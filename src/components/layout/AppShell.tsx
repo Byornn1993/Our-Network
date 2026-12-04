@@ -9,6 +9,7 @@ import { useSyncStatus } from '@/lib/sync/status';
 import { RelationshipSheet } from '@/features/persons/RelationshipSheet';
 import { isReadOnly } from '@/lib/backend';
 import { Toaster } from '@/components/ui/Toast';
+import { Milestones } from '@/components/ui/Milestone';
 
 const MOBILE_NAV = [
   { to: '/netwerk', label: 'Netwerk', icon: Network },
@@ -212,6 +213,7 @@ export function AppShell({ children }: { children?: ReactNode }) {
 
       <AddMenu open={addOpen} onClose={() => setAddOpen(false)} />
       <Toaster />
+      <Milestones />
     </div>
   );
 }

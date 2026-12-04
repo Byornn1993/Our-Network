@@ -16,7 +16,7 @@ import { AvatarPicker } from '@/components/AvatarEditor';
 import { CatIcon } from '@/components/icons';
 import { EmptyState } from '@/components/ui/States';
 import { useLeaveGuard } from '@/components/useLeaveGuard';
-import { toast } from '@/components/ui/Toast';
+import { milestone, useSavedFlair } from '@/components/ui/flair';
 
 const blankToNull = (v: string) => (v.trim() ? v.trim() : null);
 
@@ -61,6 +61,7 @@ export default function PersonFormPage() {
   const [more, setMore] = useState(!!existing);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState(false);
+  const flair = useSavedFlair();
   const uploaded = useRef<string[]>([]);
   // Onbewaarde wijzigingen: vergelijken met de toestand bij het openen van het formulier.
   const snapshot = JSON.stringify({ f, connected, change });
@@ -125,8 +126,9 @@ export default function PersonFormPage() {
     // oude, vervangen foto's opruimen
     const stale = [...uploaded.current.filter((p) => p !== f.avatar_path), existing?.avatar_path !== f.avatar_path ? existing?.avatar_path : null];
     void removeFiles(stale);
-    toast(existing ? 'Wijzigingen bewaard ✓' : 'Persoon bewaard ✓');
+    await flair.play();
     navigate(`/personen/${id}`, { replace: true });
+    if (!existing) milestone(`✦ ${input.first_name} staat in jullie netwerk ✦`);
   };
 
   const cancel = () =>
@@ -327,7 +329,7 @@ export default function PersonFormPage() {
           <Button block size="lg" onClick={cancel}>
             Annuleren
           </Button>
-          <Button block size="lg" variant="primary" type="submit" loading={busy}>
+          <Button block size="lg" variant="primary" type="submit" loading={busy && !flair.saved} saved={flair.saved}>
             Opslaan
           </Button>
         </div>

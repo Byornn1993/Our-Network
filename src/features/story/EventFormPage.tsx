@@ -17,7 +17,7 @@ import { PersonPicker, ProfileToggles } from '@/components/PersonPicker';
 import { CatIcon } from '@/components/icons';
 import { EmptyState } from '@/components/ui/States';
 import { useLeaveGuard } from '@/components/useLeaveGuard';
-import { toast } from '@/components/ui/Toast';
+import { milestone, useSavedFlair } from '@/components/ui/flair';
 import { useAuth } from '@/features/auth/AuthProvider';
 import { canUpload } from '@/lib/backend';
 
@@ -74,6 +74,7 @@ export default function EventFormPage() {
   const [multiDay, setMultiDay] = useState(!!existing?.event_end_date);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState<string | null>(null);
+  const flair = useSavedFlair();
   const [uploadError, setUploadError] = useState<string | null>(null);
   // Onbewaarde wijzigingen: vergelijken met de toestand bij het openen van het formulier.
   const snapshot = JSON.stringify({ f, personIds, profileIds, files: files.length, multiDay });
@@ -112,7 +113,7 @@ export default function EventFormPage() {
       is_private: f.is_private,
     };
     await saveEvent(s, data, { personIds, profileIds }, id);
-    toast(existing ? 'Wijzigingen bewaard ✓' : 'Moment bewaard ✓');
+    await flair.play();
 
     if (files.length) {
       // Foto's gaan naar Supabase Storage; dat vraagt verbinding. De gebeurtenis zelf is al veilig bewaard.
@@ -136,6 +137,7 @@ export default function EventFormPage() {
       }
     }
     navigate(`/story/${id}`, { replace: true });
+    if (!existing) milestone('✦ Nieuw moment in jullie verhaal ✦');
   };
 
   if (uploadError)
@@ -272,7 +274,7 @@ export default function EventFormPage() {
           <Button block size="lg" onClick={cancel} disabled={!!busy}>
             Annuleren
           </Button>
-          <Button block size="lg" variant="primary" type="submit" loading={!!busy}>
+          <Button block size="lg" variant="primary" type="submit" loading={!!busy && !flair.saved} saved={flair.saved}>
             {busy ?? 'Opslaan'}
           </Button>
         </div>
