@@ -1,7 +1,7 @@
 # Overdracht Our Network (naar Claude Cowork)
 
 > **Naam vanaf 28/11/2026: Unio** (deel van het ecosysteem Magnum Opus). Zichtbaar in titel, beginscherm en merk; map, webadres, database en back-up-sleutels heten nog Our Network.
-> 28/11: alle zichtbare teksten zeggen nu Unio (laden, offline, update-melding, inloggen, instellingen, foto's). Alleen een code-commentaar en de back-up-foutmelding (`backup.ts`) noemen nog Our Network. Pushen: Claude pusht zelf na testen (reserve: `Push Unio.cmd`).
+> 28/11: alle zichtbare teksten zeggen nu Unio (laden, offline, update-melding, inloggen, instellingen, foto's). Alleen een code-commentaar en de back-up-foutmelding (`backup.ts`) noemen nog Our Network. Pushen: Bjorn zelf met `Push Unio.cmd`; Claude commit alleen lokaal.
 
 Laatst bijgewerkt: 5 december 2026 · geschiedenis per datum: [docs/LOGBOEK.md](docs/LOGBOEK.md)
 
@@ -26,7 +26,7 @@ De app draait op de iPhone als app op het beginscherm, en op de laptop in de bro
 
 ## 2. Huidige status
 
-**Laatste stand (5/12):** alles staat live, GitHub en laptop zijn gelijk. Nog niet op de iPhone bevestigd: premium-bundel (4/12), opstartscherm 3x per dag (5/12). Stéphanie heeft nog geen toegang (zie hieronder). Wat er per datum veranderde: [docs/LOGBOEK.md](docs/LOGBOEK.md).
+**Laatste stand (5/12):** alles staat live, GitHub en laptop zijn gelijk. Premium-bundel en opstartscherm 3x per dag op 5/12 door Bjorn goed bevonden. Stéphanie heeft nog geen toegang (zie hieronder). Wat er per datum veranderde: [docs/LOGBOEK.md](docs/LOGBOEK.md).
 
 ### Werkt (live en door Bjorn getest)
 - Netwerkkaart met ringen, partners naast elkaar, verslepen ("Verplaatsen"), zoeken, filteren per categorie, zoomen en knijpen.
@@ -153,7 +153,7 @@ Alle commando's in de projectmap. Op deze pc: Git Bash of PowerShell. Python is 
 
 ### Uitrollen
 1. Kleine Nederlandstalige commits op `main`.
-2. **Claude pusht zelf na testen** (versoepeld 2/12, zie CLAUDE.md); nooit geforceerd.
+2. **Bjorn pusht zelf** met `..\Push Unio.cmd` (afspraak 5/12); Claude commit alleen lokaal.
 3. `git push` → GitHub Actions draait CI ("CI") en deploy ("Deploy naar GitHub Pages").
 4. Volg de runs via de publieke API, want `gh` staat niet op deze pc. Bijvoorbeeld: `curl -s "https://api.github.com/repos/Byornn1993/Our-Network/actions/runs?head_sha=<sha>"`.
 5. Controleer de live app met `?v=<sha>`, omdat Pages ongeveer 10 minuten cachet. In de browser van de Claude-app: eerst de service worker uitschrijven en de caches leegmaken. Een diepe link zoals `/login` geeft HTTP 404 met de app erin; dat is normaal (SPA-fallback).
