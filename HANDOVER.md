@@ -1,9 +1,9 @@
 # Overdracht Our Network (naar Claude Cowork)
 
 > **Naam vanaf 28/11/2026: Unio** (deel van het ecosysteem Magnum Opus). Zichtbaar in titel, beginscherm en merk; map, webadres, database en back-up-sleutels heten nog Our Network.
-> 28/11: alle zichtbare teksten zeggen nu Unio (laden, offline, update-melding, inloggen, instellingen, foto's). Alleen een code-commentaar en de back-up-foutmelding (`backup.ts`) noemen nog Our Network. Pushen: `Push Unio.cmd`.
+> 28/11: alle zichtbare teksten zeggen nu Unio (laden, offline, update-melding, inloggen, instellingen, foto's). Alleen een code-commentaar en de back-up-foutmelding (`backup.ts`) noemen nog Our Network. Pushen: Claude pusht zelf na testen (reserve: `Push Unio.cmd`).
 
-Laatst bijgewerkt: 21 november 2026 · laatste commit vóór deze overdracht: `74908aa`
+Laatst bijgewerkt: 5 december 2026 · geschiedenis per datum: [docs/LOGBOEK.md](docs/LOGBOEK.md)
 
 **Projectmap (vaste werkmap):** `C:\Users\Gebruiker\OneDrive\Documenten\Magnus Opus\Our Network`
 
@@ -26,32 +26,7 @@ De app draait op de iPhone als app op het beginscherm, en op de laptop in de bro
 
 ## 2. Huidige status
 
-**5/12 – opstartscherm 3x per dag (Bjorns keuze, alle 4 de apps):** volledige opstartanimatie (3,69 s) nog maar **3x per dag**: de eerste keer 's morgens (5–12u), 's middags (12–18u) en 's avonds (18–5u; na middernacht telt nog als de avond ervoor). Anders **kort**: klasse `.kort` op `#splash` (eindbeeld meteen, zonder beweging en zonder laadbalkje), weg zodra de app klaar is, minstens 0,6 s (+0,4 s vervagen). Bijgehouden per toestel in localStorage `mo-splash-unio` (bv. `2026-12-5-middag`); elke app heeft een eigen sleutel omdat de vier apps hetzelfde webadres-domein delen. `?seizoen=...` toont altijd de volledige versie. Logica getest met een script (08u, 13u, 20u, 03u: eerste keer vol, tweede keer kort). Nog op de iPhone en laptop te bekijken. `index.html` (snippet + `.kort`-stijl + min 600) en `src/main.tsx` (`splashWait()` = 0 bij `.kort`). Gepusht (f8b9819).
-
-**4/12 – premium-bundel** (zie `../PREMIUM-BUNDEL.md`, zelfde code als Athanor): typografie (Inter optische maat, `.h1`/`.h2`, gouden `.label`/`.section-title`, `--accent-text`, cijfers met vaste breedte), bevestiging (gouden vinkje bij Opslaan van een persoon/moment via `src/components/ui/flair.ts`; mijlpaal-pilletje bij een nieuwe persoon of nieuw moment; bij 'beperk beweging' een gewone melding) en skeletons (`PageSkeleton`/`ListSkeleton` in `States.tsx`). Getest: typecheck, lint (0 fouten), 57 tests, build. Niet op de iPhone getest.
-
-**3/12 – opstartscherm hapert niet meer op de laptop (Bjorns melding, alle 4 de apps):** (1) `index.html`: zolang het opstartscherm alles bedekt, wordt `#root` niet getekend (`body:has(> #splash:not(.out)) > :not(#splash) { visibility: hidden; }`); (2) `src/main.tsx`: React wordt pas gestart als de animatie klaar is (`splashWait()`, ±1,95 s; het opstartscherm blijft toch tot 3,69 s). Getest: typecheck, lint, tests en build groen; opstartscherm en daarna de app verschijnen. Niet op de iPhone/laptop getest.
-
-- **3/12 (later):** herfst **terug naar het originele design** (Bjorns keuze 3/12: minder blaadjes vond hij mooier): beelden overdag = origineel, nacht = origineel maar even licht als de andere seizoenen (zelfde lichtere nachtlaag, toegepast op de originele beelden). Winter A en lichtere nacht in alle seizoenen blijven. Bewaarplek nu `splash-seizoen-3` (oude worden opgeruimd), zodat toestellen die de herfst al ophaalden het origineel terugkrijgen. Typecheck en lint geslaagd.
-
-- **3/12:** nieuwe opstartbeelden (Bjorns keuze 3/12 na voorbeelden in `Design apps/`): **nacht duidelijk lichter in alle seizoenen** (de vermenigvuldig-laag `nightOv` 45 % naar wit gemengd; lucht, maan en sterren blijven donker), **herfst**: 22 extra vallende bladeren gelijkmatig verspreid (dubbel zoveel als voorheen, ook onder het logo; logovlak blijft vrij) + hoopjes blad onder de bomen + dichter bladertapijt vooraan, **winter**: meer sneeuw in drie lagen + sneeuwkristallen + fijne sneeuwspikkels op de grond. Lente- en zomerbeelden overdag ongewijzigd. Bron gsm: `Design apps/ordo-opstartscherm-seizoenen.html` + `Design apps/seizoen-details.py` (`python seizoen-details.py 0.45`, variant A); laptop: bestaande beelden bewerkt (nacht: per lijn gedeeld door de oude en vermenigvuldigd met de lichtere laag; herfst/winter: extra laag erbovenop). Zelfde beelden in alle vier de apps. Bewaarplek opstartbeelden hernoemd naar **`splash-seizoen-2`** zodat toestellen de nieuwe beelden één keer opnieuw ophalen; oude `splash-seizoen` wordt opgeruimd. Niet op een echte iPhone getest. (`vite.config.ts` cacheName, opruimen in `src/main.tsx`.) Typecheck en lint geslaagd.
-
-- **2/12 (lokaal gecommit, push na Bjorns "ja"): toetsenbord sluit na elke actie (Bjorns vraag 2/12, zoals Ordo lists-v79):** op aanraakschermen gaat na een klik op iets dat geen tekst-/keuzeveld is, na het versturen van een formulier en na Enter in een tekstveld de focus weg (`blur` in `setTimeout(0)`, dus ná de eigen code), zodat het iPhone-toetsenbord sluit. In een ander tekstveld tikken laat het open. Laptop ongewijzigd. Code: `src/lib/closeKeyboard.ts`, geïmporteerd in `src/main.tsx`. typecheck, lint, tests (57/57) en build slagen in een losse kopie.
-- **2/12 (lokaal gecommit, push na Bjorns "ja"): geen iPhone-functies meer bij vasthouden (Bjorns vraag 2/12, zoals Ordo lists-v77):** viewport `maximum-scale=1` (geen automatisch inzoomen; knijpen kan op iOS nog), `html { touch-action: manipulation }` (geen dubbeltik-zoom), en op aanraakschermen (`pointer: coarse`) `user-select: none` + `-webkit-touch-callout: none` op alles behalve invoervelden, `[contenteditable]` en `.select-text` (geen blauwe tekstselectie, vergrootglas of iOS-menu bij lang indrukken/slepen). Wil je ergens tekst kopieerbaar houden: class `select-text`. CSS onderaan `src/index.css`. Let op: ook tekst in kaarten (bv. telefoonnummer) is op de gsm niet meer te selecteren; zet er `select-text` op als dat moet. Productiebuild (vite) getest in een losse Linux-kopie: slaagt. Niet op een echte iPhone getest.
-- **2/12 opstartscherm per seizoen (Bjorns vraag; lokaal gecommit, push na Bjorns "ja"):** opstartscherm met een **landschap dat het seizoen volgt** (zelfde beelden als Ordo lists-v74): lente vanaf 20/3, zomer vanaf 21/6, herfst vanaf 23/9, winter vanaf 21/12. Een klein script direct na `#splash` zet vóór het eerste beeld `.s-<seizoen>` (klok van het toestel) en `.day` bij licht thema (sleutel `ournetwork-theme`); nachtbeeld bij donker. Gsm rechtop = `bg-dag.jpg`/`bg-nacht.jpg` (1290×2796), liggend/laptop = `bg-laptop-dag.jpg`/`bg-laptop-nacht.jpg` (2880×1800), in `public/splash/<seizoen>/`. Tekst crème met zachte schaduw. Opstartscherm blijft nu **3,69 s** (was ± 2,4 s). Testen: `?seizoen=lente|zomer|herfst|winter` achter het adres. CSS-paden met `%BASE_URL%` (Vite vult `/Our-Network/` in). `vite.config.ts`: runtimeCaching `splash-seizoen` (CacheFirst) bewaart de beelden bij eerste gebruik; niet in de precache. `vite build` met BASE_PATH getest. Getest in Chromium (393×852 touch en 1440×900, licht en donker, 4 seizoenen + datum van vandaag = herfst): juiste achtergrond, geen JS-fouten van het opstartscherm. Niet op een echte iPhone getest. iOS-opstartbeelden (heel even vóór de pagina laadt) zijn ongewijzigd.
-
-
-- **1/12 Opstartscherm (1/12, Bjorns schermopname): het logo sprong de eerste 2–3 beeldjes ± 30 pt omlaag. Oorzaak: bij het openen is de app op de iPhone (status bar black-translucent) heel even minder hoog, en `top: 50%` volgde dat. Nu staan logo en tekst op `--sp-cy` = screen.height / 2 (gezet door een klein script direct na `#splash`, alleen als losse app op een aanraakscherm in staande stand); verder ongewijzigd. Aurum (status bar default) had dit niet. Getest met nagebootst kleiner venster: verschil 0. Niet op een echte iPhone getest. (lokaal gecommit, push na Bjorns "ja")**
-
-- **30/11 opstartscherm (lokaal gecommit, push na Bjorns "ja")** (`index.html`: `#splash` + inline CSS en script, zelfde stijl als Ordo): lijnen groeien uit het midden, bolletjes ploppen op, de twee cirkels schuiven samen; "Unio" + "Samen verbonden." en laadlijntje. Ten vroegste weg na ± 2,4 s, zodra `#root` iets bevat, ten laatste na 4,5 s; stil bij "beperk beweging". Getest als losse pagina in Chromium, niet op een echte iPhone.
-
-**30/11: themaknop-animatie zonder scale():** geen scale()-animaties meer in het thema-icoon (Bjorns screenshot: titel en knop bovenaan wazig op de iPhone; waarschijnlijk tekende Safari de kop op de laagste schaal van de animatie). Stralen krimpen nu via `stroke-dasharray` (8 losse stralen met `pathLength="1"`, getekend van binnen naar buiten), sterretjes groeien via `stroke-width` en draaien; maan blijft wiegen (alleen rotatie). Nog te bevestigen op de iPhone.
-
-**30/11: geanimeerde themaknop rechtsboven** (zelfde als Ordo lists-v51): nieuw `src/components/ThemeGlyph.tsx`, gebruikt in `ThemeIconButton` (`layout/ThemeButton.tsx`); CSS `.th-anim` onderaan `src/index.css`; stil bij "minder beweging". Typecheck, build en 57 unit-tests groen.
-
-**29/11: schuivende pagina's** bij het wisselen via het menu (onder- en zijbalk), zoals Aurum/Ordo/Athanor. `useSlideNav()` in `src/components/layout/AppShell.tsx`: laadt de lazy pagina eerst (`PRELOAD`), dan `document.startViewTransition(() => promise)`; React Router 7 rendert navigaties als transitie, dus de promise wordt pas opgelost in een `useLayoutEffect` op `location.pathname` in AppShell (`slideDone`, vangnet 800 ms). Richting volgens `SLIDE_ORDER`. Alleen `main` schuift; menu en zijbalk springen meteen om. Geen animatie zonder API (iOS < 18) of met 'beperk beweging'. Typecheck + eslint groen; getest met video-opname (`vite --mode devlocal`) op 390×844 en 1440×900. **Niet gepusht** (pas na Bjorns ja).
-
-**29/11: glazen menubalk** (zoals Aurum v66/v67, Ordo lists-v29, Athanor), alleen CSS onderaan `src/index.css`. Gsm rechtop: zwevende balk (12 px van de randen, radius 30, `backdrop-filter`), `--nav-h` 74 px onder 768 px (64 balk + 10 ruimte), ook in standalone-modus; actief = goud icoon + gloed + puntje. Tablet en gsm liggend: zwevende icoonstrook links. Laptop (≥ 900 px): zwevend glaspaneel met tekst (236 px, 16 px van de randen). Instellingen direct onder de menu-items (tablet + laptop). Getest in headless Chromium (vite dev + nep-Supabase, zonder data) op 390×844, 844×390, 820×1180, 1440×900, licht en donker. Nog niet op de iPhone. **Niet gepusht** (pas na Bjorns ja).
+**Laatste stand (5/12):** alles staat live, GitHub en laptop zijn gelijk. Nog niet op de iPhone bevestigd: premium-bundel (4/12), opstartscherm 3x per dag (5/12). Stéphanie heeft nog geen toegang (zie hieronder). Wat er per datum veranderde: [docs/LOGBOEK.md](docs/LOGBOEK.md).
 
 ### Werkt (live en door Bjorn getest)
 - Netwerkkaart met ringen, partners naast elkaar, verslepen ("Verplaatsen"), zoeken, filteren per categorie, zoomen en knijpen.
@@ -65,14 +40,13 @@ De app draait op de iPhone als app op het beginscherm, en op de laptop in de bro
 - Menubalk onderaan op de iPhone bij het openen opgelost (commit `74908aa`); Bjorn bevestigde "werkt".
 - Audit van november 2026 afgerond (zie [docs/AUDIT.md](docs/AUDIT.md)). `npm audit` voor productie geeft 0 lekken.
 
-### Design-standaard (28/11 avond, lokaal gecommit, push na Bjorns "ja")
+### Design-standaard (28/11, live)
 Unio volgt nu `../DESIGN-STANDAARD.md` (Aurum als norm). Alleen Tailwind-klassen en CSS, geen nieuwe functies, geen data.
 - Volle zijbalk (240 px) vanaf **900 px** (was 1024); 768–899 px blijft de rail van 88 px; gsm staand de balk onderaan.
 - Inhoud tot **1800 px** (was `max-w-5xl` = 1024). Instellingen in 2 kolommen vanaf 1100 px; Personen-lijst in 2 kolommen vanaf 1100 en 3 vanaf 1600 (tegels 5–6 per rij); Dashboard-cijfers 5 per rij vanaf 1200; Our Story, moment- en formulierpagina's links uitgelijnd en iets breder (4xl/3xl); persoonspagina tot 6xl. Op gsm ongewijzigd (pixelvergelijking 390×844: gelijk, alleen de netwerkkaart verschuift zoals altijd een beetje).
 - **Gsm liggend:** de rail is een icoonstrook van 64 px zonder namen (was 88 px met namen, en onderaan viel er iets buiten beeld), ook op een Pro Max ≥ 900 px. CSS in `src/index.css` onderaan (`aside.app-side`, `.side-label`, `.brand-text`).
 - Getest: `tsc`, 57 unit tests, eslint, screenshots met de lokale nabootsing (`vite build --mode devlocal`) op 1920/1440/1280/1024/390/844, licht en donker.
 
-- **Themaknop rechtsboven (28/11, Bjorns keuze):** in de paginakop helemaal rechts een vierkant knopje (radius 12 px): zon in donker, maan in licht; één tik = licht ↔ donker (stand "automatisch" kan niet meer via de knop, een oude "auto"-keuze blijft werken tot je tikt). De oude themaknop is weg uit de zijbalk en uit Instellingen › Weergave. `ThemeIconButton` in `src/components/layout/ThemeButton.tsx`: in `PageHeader` en in de eigen koppen van Netwerk, Our Story, Dashboard, persoon en moment.
 ### Half af / door Bjorn zelf te doen
 - **Profielfoto's:** Bjorn zet de profielfoto's zelf opnieuw in de app ("fotos voeg ik wel terug zelf toe").
 - **Stephanie:** heeft nog geen toegang. Ze moet uitgenodigd worden (stappen in [STAPPENPLAN.md](STAPPENPLAN.md), deel D). Dit is nog niet getest met haar echte account.
@@ -179,7 +153,7 @@ Alle commando's in de projectmap. Op deze pc: Git Bash of PowerShell. Python is 
 
 ### Uitrollen
 1. Kleine Nederlandstalige commits op `main`.
-2. **Pas pushen na Bjorns uitdrukkelijke "ja".**
+2. **Claude pusht zelf na testen** (versoepeld 2/12, zie CLAUDE.md); nooit geforceerd.
 3. `git push` → GitHub Actions draait CI ("CI") en deploy ("Deploy naar GitHub Pages").
 4. Volg de runs via de publieke API, want `gh` staat niet op deze pc. Bijvoorbeeld: `curl -s "https://api.github.com/repos/Byornn1993/Our-Network/actions/runs?head_sha=<sha>"`.
 5. Controleer de live app met `?v=<sha>`, omdat Pages ongeveer 10 minuten cachet. In de browser van de Claude-app: eerst de service worker uitschrijven en de caches leegmaken. Een diepe link zoals `/login` geeft HTTP 404 met de app erin; dat is normaal (SPA-fallback).
