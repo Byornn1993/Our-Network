@@ -7,7 +7,8 @@ import App from './App';
 
 /** Hoe lang het opstartscherm nog beweegt (0 als het er niet is of bij "Verminder beweging"). */
 function splashWait(): number {
-  if (!document.getElementById('splash') || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return 0;
+  const sp = document.getElementById('splash');
+  if (!sp || sp.classList.contains('kort') || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return 0;
   return Math.max(0, 1950 - performance.now());
 }
 

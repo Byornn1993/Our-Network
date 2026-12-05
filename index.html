@@ -17,6 +17,7 @@
       /* Opstartscherm (30/11, zelfde stijl als Ordo): logovlak, naam, zin, laadlijntje. Verdwijnt zodra de app getekend is (min. ± 2,3 s). */
       #splash { position: fixed; inset: 0; z-index: 9999; background: #101418; pointer-events: none; transition: opacity .4s ease; will-change: opacity; }
       #splash.out { opacity: 0; }
+      #splash.kort, #splash.kort *, #splash.kort *::before, #splash.kort *::after { animation-duration: 0s !important; animation-delay: 0s !important; } #splash.kort .sp-bar { display: none; } /* 5/12: korte versie = meteen het eindbeeld, zonder beweging en zonder laadbalkje */
       /* 3/12 (Bjorn: "opstartscherm hapert op de laptop"): zolang het opstartscherm alles bedekt, wordt de app eronder niet getekend (die tekende elk beeldje opnieuw en deed logo en tekst haperen). Bij het wegvagen (.out) is hij er gewoon. */
       body:has(> #splash:not(.out)) > :not(#splash) { visibility: hidden; }
       .sp-logo { position: absolute; left: 50%; top: var(--sp-cy, 50%); width: 92px; height: 92px; margin: -46px 0 0 -46px; border-radius: 24px; display: grid; place-items: center;
@@ -90,6 +91,7 @@
       <div class="sp-txt"><div class="sp-word">Unio</div><div class="sp-tag">Samen verbonden.</div><div class="sp-bar"><i></i></div></div>
     </div>
     <script>/* Seizoen + thema voor het opstartscherm (2/12), vóór het eerste beeld */(function(){try{var s=document.getElementById('splash');if(!s)return;var q=(location.search.match(/[?&]seizoen=(lente|zomer|herfst|winter)/)||[])[1],d=new Date(),md=(d.getMonth()+1)*100+d.getDate();s.classList.add('s-'+(q||(md>=1221||md<320?'winter':md<621?'lente':md<923?'zomer':'herfst')));var t=null;try{t=localStorage.getItem('ournetwork-theme')}catch(e){}t=t||'dark';if(t==='light'||(t==='auto'&&matchMedia('(prefers-color-scheme: light)').matches))s.classList.add('day')}catch(e){}})();</script>
+    <script>/* 5/12 (Bjorn): volledige opstartanimatie hooguit 3x per dag: de eerste keer 's morgens (5-12u), 's middags (12-18u) en 's avonds (18-5u). Daarna kort (stilstaand beeld, ±1 s). ?seizoen=... toont altijd de volledige versie. */(function(){try{var s=document.getElementById('splash');if(!s||/[?&]seizoen=/.test(location.search))return;var n=new Date(),h=n.getHours(),d=new Date(n);if(h<5)d.setDate(d.getDate()-1);var k=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()+'-'+(h>=5&&h<12?'ochtend':h>=12&&h<18?'middag':'avond');if(localStorage.getItem('mo-splash-unio')===k)s.classList.add('kort');else localStorage.setItem('mo-splash-unio',k)}catch(e){}})();</script>
     <script>/* Opstartscherm op het midden van het fysieke scherm (1/12): bij het openen is de app op de iPhone heel even minder hoog
        (zonder de zone onder de klok); met top: 50% sprong het logo daardoor ± 30 pt omlaag. screen.height verandert niet. */
     (function(){try{var s=document.getElementById('splash');if(s&&(navigator.standalone||matchMedia('(display-mode: standalone)').matches)&&matchMedia('(pointer: coarse)').matches&&screen.height>screen.width)s.style.setProperty('--sp-cy',(screen.height/2)+'px')}catch(e){}})();</script>
@@ -98,7 +100,7 @@
       // Opstartscherm weg zodra de app iets getekend heeft, maar pas na de animatie (3,69 s, 2/12 zoals Ordo); nooit langer dan 4,5 s.
       (function () {
         var sp = document.getElementById('splash'); if (!sp) return;
-        var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches, min = reduce ? 0 : 3690, done = false;
+        var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches, min = reduce ? 0 : sp.classList.contains('kort') ? 600 : 3690, /* 5/12: kort = ±1 s */ done = false;
         function hide() {
           if (done) return; done = true;
           setTimeout(function () { requestAnimationFrame(function () { requestAnimationFrame(function () {
