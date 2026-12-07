@@ -128,7 +128,7 @@ export default function PersonFormPage() {
     void removeFiles(stale);
     await flair.play();
     navigate(`/personen/${id}`, { replace: true });
-    if (!existing) milestone(`✦ ${input.first_name} staat in jullie netwerk ✦`);
+    if (!existing) milestone(`${input.first_name} staat in jullie netwerk`);
   };
 
   const cancel = () =>

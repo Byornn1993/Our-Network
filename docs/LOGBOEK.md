@@ -4,6 +4,8 @@ Geschiedenis van wat er gebouwd en aangepast is. De huidige stand staat in [HAND
 
 ## Na 5 december 2026 (nieuwste eerst)
 
+**7/12 – Unslop-ronde (zelfde als Ordo, Aurum en Athanor):** sectietitels en labels (`.label`, `.section-title`) niet meer in hoofdletters met brede spatiëring, maar gewoon geschreven, 12,5 px, gewicht 600, goud blijft. Maandkop in Our Story wordt "December 2026" i.p.v. "DECEMBER 2026"; kleine titels in Instellingen idem. Felicitatie-pilletje zonder ✦-sterretjes. Huisstijl (glas, goud, Inter, splash) ongewijzigd. Typecheck, lint (0 fouten), 57 unit-tests, e2e 5/5, build en build:artifact groen; voor/na-schermen in `Design apps/unio-unslop-voor-na.html`. Niet op een echte iPhone getest.
+
 **7/12 – punt 14:** pointer- en wielgebaren van `NetworkMap.tsx` verplaatst naar een eigen hook `useMapGestures.ts` (code letterlijk overgenomen; `View` en `clampK` komen nu daaruit). Nieuwe e2e-test `tests/e2e/kaart.spec.ts` met echte aanrakingen via Chromium: één vinger pannen, knijpen met twee vingers, scrollwiel, persoon verslepen in de bewerkmodus (blijft na herladen) en tikken opent het profiel. Eerst geslaagd op de oude code (nulmeting), daarna op de nieuwe. Playwright 1.49 → 1.65.2. Volledige e2e 5/5, typecheck, lint (0 fouten), 57 unit-tests, build en build:artifact groen. In de cloud getest met de daar geïnstalleerde Chromium (de eigen browser van Playwright 1.65 kon niet gedownload worden); CI installeert hem zelf. Niet op een echte iPhone getest.
 
 ## Uit HANDOVER.md verplaatst op 5 december 2026 (nieuwste eerst)

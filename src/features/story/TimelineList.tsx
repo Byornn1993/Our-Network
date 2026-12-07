@@ -186,7 +186,7 @@ export function TimelineList({ items, showPerson = true }: { items: TimelineItem
             {y.months.map((m) => (
               <li key={`${y.year}-${m.month}`} className="relative">
                 <span className="absolute -left-[26px] top-1 h-[11px] w-[11px] rounded-full border-2 border-bg bg-accent shadow-[0_0_10px_var(--accent)]" aria-hidden />
-                <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted">{m.month ? `${monthName(m.month)} ${y.year}` : `In ${y.year}`}</p>
+                <p className="mb-2 text-xs font-semibold text-muted">{m.month ? `${monthName(m.month).charAt(0).toUpperCase()}${monthName(m.month).slice(1)} ${y.year}` : `In ${y.year}`}</p>
                 <div className="space-y-2.5">
                   {m.items.map((it) => (
                     <TimelineEntry key={it.key} item={it} showPerson={showPerson} />

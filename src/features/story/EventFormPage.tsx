@@ -137,7 +137,7 @@ export default function EventFormPage() {
       }
     }
     navigate(`/story/${id}`, { replace: true });
-    if (!existing) milestone('✦ Nieuw moment in jullie verhaal ✦');
+    if (!existing) milestone('Nieuw moment in jullie verhaal');
   };
 
   if (uploadError)

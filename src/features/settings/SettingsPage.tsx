@@ -111,7 +111,7 @@ export default function SettingsPage() {
         <Group title="Netwerk">
           <Row to="/instellingen/categorieen" icon={<Palette size={19} />} label="Categorieën en kleuren" hint={`${s.categories.filter((c) => !c.archived_at).length} categorieën · ring, kleur, icoon`} />
           <div className="space-y-3 px-4 py-3">
-            <p className="text-xs font-medium uppercase tracking-wide text-muted">Standaardweergave kaart</p>
+            <p className="text-xs font-medium text-muted">Standaardweergave kaart</p>
             <Toggle checked={showLabels} onChange={setShowLabels} label="Namen tonen" />
             <Toggle checked={showRelations} onChange={setShowRelations} label="Onderlinge relaties tonen" hint="Stippellijnen tussen personen die elkaar kennen" />
           </div>
@@ -131,7 +131,7 @@ export default function SettingsPage() {
 
         <Group title="Our Story">
           <div className="space-y-3 px-4 py-3">
-            <p className="text-xs font-medium uppercase tracking-wide text-muted">Standaard tijdlijnweergave</p>
+            <p className="text-xs font-medium text-muted">Standaard tijdlijnweergave</p>
             <Segmented
               size="sm"
               value={defaultWho}

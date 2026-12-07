@@ -26,7 +26,7 @@ De app draait op de iPhone als app op het beginscherm, en op de laptop in de bro
 
 ## 2. Huidige status
 
-**Laatste stand (7/12):** netwerkkaart opgesplitst (gebaren in `useMapGestures.ts`) en e2e-tests draaien weer: 5/5 groen, met een nieuwe test `tests/e2e/kaart.spec.ts` voor pannen, knijpen, scrollwiel, verslepen en tikken (eerst op de oude code geslaagd, daarna op de nieuwe). Stand van 5/12: alles staat live, GitHub en laptop zijn gelijk. Premium-bundel en opstartscherm 3x per dag op 5/12 door Bjorn goed bevonden. Stéphanie heeft nog geen toegang (zie hieronder). Wat er per datum veranderde: [docs/LOGBOEK.md](docs/LOGBOEK.md).
+**Laatste stand (7/12):** Unslop-ronde gedaan (sectietitels gewoon geschreven, geen ✦ meer in meldingen). Daarvoor: netwerkkaart opgesplitst (gebaren in `useMapGestures.ts`) en e2e-tests draaien weer: 5/5 groen, met een nieuwe test `tests/e2e/kaart.spec.ts` voor pannen, knijpen, scrollwiel, verslepen en tikken (eerst op de oude code geslaagd, daarna op de nieuwe). Stand van 5/12: alles staat live, GitHub en laptop zijn gelijk. Premium-bundel en opstartscherm 3x per dag op 5/12 door Bjorn goed bevonden. Stéphanie heeft nog geen toegang (zie hieronder). Wat er per datum veranderde: [docs/LOGBOEK.md](docs/LOGBOEK.md).
 
 ### Werkt (live en door Bjorn getest)
 - Netwerkkaart met ringen, partners naast elkaar, verslepen ("Verplaatsen"), zoeken, filteren per categorie, zoomen en knijpen.
