@@ -5,7 +5,7 @@
 
 Laatst bijgewerkt: 7 december 2026 · geschiedenis per datum: [docs/LOGBOEK.md](docs/LOGBOEK.md)
 
-**Projectmap (vaste werkmap):** `C:\Users\Gebruiker\OneDrive\Documenten\Magnus Opus\Our Network`
+**Projectmap (vaste werkmap):** `C:\Users\Gebruiker\OneDrive\Documenten\Magnus Opus\Unio app`
 
 Lees dit document en [CLAUDE.md](CLAUDE.md) eerst. Daarna: [README.md](README.md), [SUPABASE_SHARED.md](SUPABASE_SHARED.md) en [docs/AUDIT.md](docs/AUDIT.md).
 

@@ -3,7 +3,7 @@
 Lees bij de start van elke sessie eerst [HANDOVER.md](HANDOVER.md): status, structuur, data en beslissingen.
 
 ## Waar werken
-- Werk **altijd** in deze projectmap: `C:\Users\Gebruiker\OneDrive\Documenten\Magnus Opus\Our Network`.
+- Werk **altijd** in deze projectmap: `C:\Users\Gebruiker\OneDrive\Documenten\Magnus Opus\Unio app`.
 - Alles wat bij dit project hoort, staat in deze map: code, documentatie, scripts, testdata en exports.
   - Tijdelijke hulpbestanden mogen in de scratchpad; wat blijft, komt hier.
 - **Persoonlijke gegevens komen nooit in git.** Zet ze in `exports/` of `reference/`, of in de hoofdmap als png, jpg of pdf. Die staan in `.gitignore`. De repo is publiek.
@@ -40,6 +40,21 @@ Lees bij de start van elke sessie eerst [HANDOVER.md](HANDOVER.md): status, stru
   - Geen backdrop-blur op mobiele balken.
 - **Controles vóór een commit:** `npm run typecheck`, `npm run lint` (0 fouten), `npm test` en `npm run test:e2e`.
   - `npm run build:artifact` moet blijven slagen.
+
+## Codekwaliteit (React + TypeScript, aanvulling op `../CLAUDE.md`)
+- **TypeScript blijft `strict`:**
+  - geen `any` en geen `@ts-ignore`;
+  - `as` alleen waar het echt niet anders kan, met een korte reden in commentaar;
+  - props en Supabase-data krijgen een expliciet `type` of `interface`.
+- **Componenten en hooks:**
+  - alleen functionele componenten met hooks;
+  - wordt een bestand dat je aanpast lang (vanaf ±200 regels), splits dan het deel waar je in werkt af in een subcomponent of `use…`-hook.
+- **Data:** geen Supabase-aanroepen in schermen. Data loopt via Dexie en de sync-laag (`src/lib/sync`) of via een hook.
+- **Styling:**
+  - Tailwind-classes in de componenten;
+  - kleuren, thema's en gedeelde klassen (`.label`, `.field`, …) alleen in `src/index.css` via CSS-variabelen;
+  - geen nieuwe losse CSS-bestanden;
+  - inline `style={{}}` alleen voor berekende waarden, zoals posities op de kaart.
 
 ## Stijlvoorkeuren (huisstijl, gelijk aan Be Strong, B lists en B finance)
 - **Kleuren:** goud en antraciet. De tokens staan in `src/index.css`.
