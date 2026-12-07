@@ -15,8 +15,8 @@ function splashWait(): number {
 // Vraag persistente opslag aan, zodat de browser de lokale data (en niet-verstuurde wijzigingen) niet zomaar opruimt.
 if (navigator.storage?.persist) void navigator.storage.persist().catch(() => {});
 
-// Opstartbeelden staan sinds 3/12 in de bewaarplek "splash-seizoen-3" (herfst terug naar het origineel); oude bewaarplekken opruimen.
-if (typeof caches !== 'undefined') for (const c of ['splash-seizoen', 'splash-seizoen-2']) void caches.delete(c).catch(() => {});
+// Opstartbeelden staan sinds 7/12 in de bewaarplek "splash-seizoen-4" (opgehaald met no-cache, zoals Aurum v85); oude bewaarplekken opruimen.
+if (typeof caches !== 'undefined') for (const c of ['splash-seizoen', 'splash-seizoen-2', 'splash-seizoen-3']) void caches.delete(c).catch(() => {});
 
 /**
  * In een Artifact kan IndexedDB ontbreken (bv. privévenster of geblokkeerde site-data). De lokale kopie is daar

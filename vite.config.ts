@@ -61,7 +61,8 @@ export default defineConfig(({ mode }) => {
           runtimeCaching: [
             // Opstartbeelden per seizoen (2/12): bij eerste gebruik bewaren, zodat ze ook offline verschijnen.
             { urlPattern: ({ url }) => url.pathname.includes('/splash/') && url.pathname.endsWith('.jpg'), handler: 'CacheFirst',
-              options: { cacheName: 'splash-seizoen-3', expiration: { maxEntries: 20 } } },
+              // 7/12 (zoals Aurum v85): altijd bij GitHub navragen ("no-cache"), anders kan een oud beeld uit de browsercache van ±10 min blijven hangen; nieuwe bewaarplek zodat elk toestel één keer opnieuw ophaalt.
+            options: { cacheName: 'splash-seizoen-4', expiration: { maxEntries: 20 }, fetchOptions: { cache: 'no-cache' } as unknown as RequestInit } },
           ],
           cleanupOutdatedCaches: true,
         },
