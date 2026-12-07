@@ -5,7 +5,7 @@ Dit document geldt voor alle apps die het Supabase-project **Be Strong** gebruik
 | App | Rol in dit project |
 |---|---|
 | **Be Strong** | Eigenaar van het project, fitness-app |
-| **Boodschappenlijst** | Gast-app, boodschappen, challenges en "later kopen" |
+| **Boodschappenlijst** (Ordo) | Gast-app, planner, boodschappen en Huisvader |
 | **Our Network** | Gast-app, netwerk en Our Story van Bjorn en Stephanie. Prefix `net_` |
 
 **Bjorn Finance staat hier los van.** Dat is een ander Supabase-project en daar verandert niets aan.
@@ -35,8 +35,7 @@ Een gast-app verwijst nooit naar een tabel of functie van een andere app, ook ni
 | Tabel | Inhoud | Komt uit het artifact |
 |---|---|---|
 | `lists_items` | Lijstje en vaste items | collectie `items` |
-| `lists_challenges` | Challenges | collectie `challenges` |
-| `lists_wishlist` | Later kopen | collectie `wishlist` |
+| `lists_house` | Huisvader (sinds 7/12/2026; `lists_challenges` en `lists_wishlist` zijn toen gewist) | collectie `houses` |
 | `lists_tasks` | Taken (eventueel gekoppeld aan een lijst) | nieuw sinds migratie 004 |
 | `lists_calendar_feeds` | Geheime iCal-adressen van Google Agenda per gebruiker (alleen eigenaar via RLS). Gelezen door edge function `lists-gcal` met de login van de gebruiker | nieuw sinds migratie 010 |
 | `lists_households`, `lists_household_members`, `lists_invites` | Delen van Boodschappen en Vast. Alleen bereikbaar via de `lists_`-functies, niet direct | nieuw sinds migratie 005 |
