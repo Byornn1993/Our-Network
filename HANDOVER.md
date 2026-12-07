@@ -3,7 +3,7 @@
 > **Naam vanaf 28/11/2026: Unio** (deel van het ecosysteem Magnum Opus). Zichtbaar in titel, beginscherm en merk; map, webadres, database en back-up-sleutels heten nog Our Network.
 > 28/11: alle zichtbare teksten zeggen nu Unio (laden, offline, update-melding, inloggen, instellingen, foto's). Alleen een code-commentaar en de back-up-foutmelding (`backup.ts`) noemen nog Our Network. Pushen: Bjorn zelf met `Push Unio.cmd`; Claude commit alleen lokaal.
 
-Laatst bijgewerkt: 5 december 2026 · geschiedenis per datum: [docs/LOGBOEK.md](docs/LOGBOEK.md)
+Laatst bijgewerkt: 7 december 2026 · geschiedenis per datum: [docs/LOGBOEK.md](docs/LOGBOEK.md)
 
 **Projectmap (vaste werkmap):** `C:\Users\Gebruiker\OneDrive\Documenten\Magnus Opus\Our Network`
 
@@ -26,7 +26,7 @@ De app draait op de iPhone als app op het beginscherm, en op de laptop in de bro
 
 ## 2. Huidige status
 
-**Laatste stand (5/12):** alles staat live, GitHub en laptop zijn gelijk. Premium-bundel en opstartscherm 3x per dag op 5/12 door Bjorn goed bevonden. Stéphanie heeft nog geen toegang (zie hieronder). Wat er per datum veranderde: [docs/LOGBOEK.md](docs/LOGBOEK.md).
+**Laatste stand (7/12):** netwerkkaart opgesplitst (gebaren in `useMapGestures.ts`) en e2e-tests draaien weer: 5/5 groen, met een nieuwe test `tests/e2e/kaart.spec.ts` voor pannen, knijpen, scrollwiel, verslepen en tikken (eerst op de oude code geslaagd, daarna op de nieuwe). Stand van 5/12: alles staat live, GitHub en laptop zijn gelijk. Premium-bundel en opstartscherm 3x per dag op 5/12 door Bjorn goed bevonden. Stéphanie heeft nog geen toegang (zie hieronder). Wat er per datum veranderde: [docs/LOGBOEK.md](docs/LOGBOEK.md).
 
 ### Werkt (live en door Bjorn getest)
 - Netwerkkaart met ringen, partners naast elkaar, verslepen ("Verplaatsen"), zoeken, filteren per categorie, zoomen en knijpen.
@@ -53,8 +53,7 @@ Unio volgt nu `../DESIGN-STANDAARD.md` (Aurum als norm). Alleen Tailwind-klassen
 - **"Dit ben ik":** Bjorn moet onder Instellingen › Profielen zijn profiel nog koppelen, als hij dat na de import niet deed. Dat is niet nagekeken.
 
 ### Nog te doen / mogelijk
-- Playwright 1.49 → 1.65 (alleen testgereedschap; vraagt een browserdownload van ~150 MB).
-- `NetworkMap.tsx` verder opsplitsen (een eigen hook voor slepen en zoomen). Dat bewust niet gedaan, omdat het zonder test op een echte iPhone te riskant is.
+- **7/12 gedaan:** de gebaren van de netwerkkaart staan apart in `src/features/network/useMapGestures.ts` (gedrag ongewijzigd); Playwright is 1.65.2. Nog door Bjorn op de iPhone te bevestigen: slepen, knijpen, zoomen en verslepen in de bewerkmodus.
 - 12–24 lintwaarschuwingen `react-refresh/only-export-components`. Die hebben geen invloed op de app.
 
 ---
