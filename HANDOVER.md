@@ -3,7 +3,7 @@
 > **Naam vanaf 28/11/2026: Unio** (deel van het ecosysteem Magnum Opus). Zichtbaar in titel, beginscherm en merk; map, webadres, database en back-up-sleutels heten nog Our Network.
 > 28/11: alle zichtbare teksten zeggen nu Unio (laden, offline, update-melding, inloggen, instellingen, foto's). Alleen een code-commentaar en de back-up-foutmelding (`backup.ts`) noemen nog Our Network. Pushen: Bjorn zelf met `Push Unio.cmd`; Claude commit alleen lokaal.
 
-Laatst bijgewerkt: 7 december 2026 · geschiedenis per datum: [docs/LOGBOEK.md](docs/LOGBOEK.md)
+Laatst bijgewerkt: 10 december 2026 · geschiedenis per datum: [docs/LOGBOEK.md](docs/LOGBOEK.md)
 
 **Projectmap (vaste werkmap):** `C:\Users\Gebruiker\OneDrive\Documenten\Magnus Opus\Unio app`
 
@@ -26,7 +26,7 @@ De app draait op de iPhone als app op het beginscherm, en op de laptop in de bro
 
 ## 2. Huidige status
 
-**Laatste stand (7/12):** Unslop-ronde gedaan (sectietitels gewoon geschreven, geen ✦ meer in meldingen). Daarvoor: netwerkkaart opgesplitst (gebaren in `useMapGestures.ts`) en e2e-tests draaien weer: 5/5 groen, met een nieuwe test `tests/e2e/kaart.spec.ts` voor pannen, knijpen, scrollwiel, verslepen en tikken (eerst op de oude code geslaagd, daarna op de nieuwe). Stand van 5/12: alles staat live, GitHub en laptop zijn gelijk. Premium-bundel en opstartscherm 3x per dag op 5/12 door Bjorn goed bevonden. Stéphanie heeft nog geen toegang (zie hieronder). Wat er per datum veranderde: [docs/LOGBOEK.md](docs/LOGBOEK.md).
+**Laatste stand (10/12):** hoogtelijnen-achtergrond + vollere panelen (zoals Ordo en Aurum), lokaal gecommit. **Stand 7/12:** Unslop-ronde gedaan (sectietitels gewoon geschreven, geen ✦ meer in meldingen). Daarvoor: netwerkkaart opgesplitst (gebaren in `useMapGestures.ts`) en e2e-tests draaien weer: 5/5 groen, met een nieuwe test `tests/e2e/kaart.spec.ts` voor pannen, knijpen, scrollwiel, verslepen en tikken (eerst op de oude code geslaagd, daarna op de nieuwe). Stand van 5/12: alles staat live, GitHub en laptop zijn gelijk. Premium-bundel en opstartscherm 3x per dag op 5/12 door Bjorn goed bevonden. Stéphanie heeft nog geen toegang (zie hieronder). Wat er per datum veranderde: [docs/LOGBOEK.md](docs/LOGBOEK.md).
 
 ### Werkt (live en door Bjorn getest)
 - Netwerkkaart met ringen, partners naast elkaar, verslepen ("Verplaatsen"), zoeken, filteren per categorie, zoomen en knijpen.

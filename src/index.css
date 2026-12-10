@@ -29,7 +29,7 @@
   --bg-glow: radial-gradient(ellipse 80% 55% at 50% 0%, rgba(44, 62, 80, 0.85), transparent 70%),
     radial-gradient(ellipse 60% 40% at 100% 100%, rgba(176, 141, 87, 0.16), transparent 70%);
   --side: #101418;
-  --card: rgba(44, 62, 80, 0.55);
+  --card: rgba(44, 62, 80, 0.68);
   --card-line: rgba(220, 201, 166, 0.12);
   --field: rgba(44, 62, 80, 0.55);
   --surface: #22313f; /* invoervelden, tabbladen, zachte vlakken */
@@ -73,7 +73,7 @@
   --bg-glow: radial-gradient(ellipse 80% 55% at 50% 0%, rgba(220, 201, 166, 0.55), transparent 70%),
     radial-gradient(ellipse 60% 40% at 100% 100%, rgba(44, 62, 80, 0.1), transparent 70%);
   --side: #fbf6ee;
-  --card: rgba(255, 255, 255, 0.75);
+  --card: rgba(255, 255, 255, 0.85);
   --card-line: rgba(176, 141, 87, 0.25);
   --field: rgba(255, 255, 255, 0.75);
   --surface: #ffffff;
@@ -115,7 +115,28 @@ body,
   min-height: 100%;
 }
 
-/* Achtergrondgloed op een vaste laag: iOS negeert background-attachment: fixed. */
+/* Hoogtelijnen (Bjorns bureaubladachtergrond, zoals Ordo lists-v122 en Aurum v96) achter alles, een tint zachter (--bg-dim).
+   Staand scherm = de kaart een kwartslag gedraaid, zodat de lijnen scherp blijven. */
+:root {
+  --bg-topo: url('./assets/achtergrond/topo-donker.jpg');
+  --bg-dim: linear-gradient(rgba(16, 20, 24, 0.82), rgba(16, 20, 24, 0.82));
+}
+@media (orientation: portrait) {
+  :root {
+    --bg-topo: url('./assets/achtergrond/topo-donker-staand.jpg');
+  }
+}
+:root[data-theme='light'] {
+  --bg-topo: url('./assets/achtergrond/topo-licht.jpg');
+  --bg-dim: linear-gradient(rgba(251, 246, 238, 0.82), rgba(251, 246, 238, 0.82));
+}
+@media (orientation: portrait) {
+  :root[data-theme='light'] {
+    --bg-topo: url('./assets/achtergrond/topo-licht-staand.jpg');
+  }
+}
+
+/* Achtergrondgloed + hoogtelijnen op een vaste laag: iOS negeert background-attachment: fixed. */
 body::before {
   content: '';
   position: fixed;
@@ -125,7 +146,9 @@ body::before {
   height: 100lvh;
   pointer-events: none;
   background-color: var(--bg);
-  background-image: var(--bg-glow);
+  background-image: var(--bg-dim), var(--bg-glow), var(--bg-topo);
+  background-size: cover;
+  background-position: center;
 }
 
 /* Premium-bundel: Inter met optische maat (kleine tekst opener, grote titels strakker) */
